@@ -125,38 +125,22 @@ const technologies = [
 
 const experiences = [
   {
-    title: 'Práctica profesional I',
+    title: 'Ayudante de laboratorio IA',
     company_name: 'Universidad del Bio Bio',
     icon: coverhunt,
     iconBg: '#333333',
-    date: 'Mar 2022 - Oct 2022',
+    date: '2022',
   },
   {
-    title: 'Práctica profesional II',
-    company_name: 'Bapets SPA',
+    title: 'Desarrollador Full Stack y soporte TI',
+    company_name: 'Bapets',
     icon: microverse,
     iconBg: '#333333',
-    date: 'Ene 2023 - Mar 2023',
-  },
-  {
-    title: 'Proyecto de título',
-    company_name: 'Bapets SPA',
-    icon: dcc,
-    iconBg: '#333333',
-    date: 'Oct 2023 - Dic 2023',
+    date: 'Ene 2022 - a la fecha',
   },
   {
     title: 'Full Stack Developer',
     company_name: 'Freelance developer',
-    icon: dcc,
-    iconBg: '#333333',
-    date: 'Ene 2024 - Presente',
-
-    
-  },
-  {
-    title: 'Operations coordinator',
-    company_name: 'Bapets SPA',
     icon: dcc,
     iconBg: '#333333',
     date: 'Ene 2024 - Presente',
