@@ -1,0 +1,18 @@
+# Hoja de ruta · portfolio_web
+
+[Volver al inicio](00-inicio.md)
+
+Estado: **Aprobado** (2026-12-15) para F1, que ya está en producción; lo demás es **Propuesto**. Dice **qué** se construye y en qué orden, sin detalle de implementación.
+
+## Funcionalidades
+
+| # | Funcionalidad | Depende de | Terminada cuando | Estado | Spec · Plan · Rama |
+| --- | --- | --- | --- | --- | --- |
+| F1 | Rediseño bilingüe (EN/ES), hero de texto, casos de estudio de proyectos reales, solo formulario de contacto | — | El sitio en www.alejandrosobarzo.cl muestra EN por defecto, cambia a ES y el formulario envía | en main | PR #1 y PR #2 en GitHub (`redesign-portfolio`, `fix-www-urls`) |
+
+<!-- Estados: pendiente | diseño | plan | en curso | integrada | en main | descartada. -->
+
+## Fuera del MVP
+
+- Añadir un proyecto nuevo cuando esté listo: editar `works` en `src/content.js` y su captura en `src/assets/works/`.
+- Analítica ligera respetuosa con la privacidad (sin cookies), si hace falta medir visitas.
