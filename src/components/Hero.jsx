@@ -1,97 +1,93 @@
-import { motion } from 'framer-motion';
-import { Link } from 'react-router-dom';
-import { styles } from '../styles';
-import { navLinks } from '../constants';
-import { ale, bwmap, worldmap } from '../assets';
+import { useState } from 'react';
+import { useLang } from '../i18n';
+import { works } from '../content';
+import Plate from './Plate';
 
 const Hero = () => {
+  const { t } = useLang();
+  const [view, setView] = useState({ active: works[0].id, prev: null });
+
+  const show = (id) =>
+    setView((v) => (v.active === id ? v : { active: id, prev: v.active }));
+
+  const current = works.find((w) => w.id === view.active);
+  const number = String(works.indexOf(current) + 1).padStart(2, '0');
+
   return (
-    <>
-      <div className="absolute top-0 left-0 z-0 h-[100vh] w-screen">
-        <img
-          src={bwmap}
-          alt="world map"
-          className="w-full h-full sm:block hidden object-cover"
-        />
-      </div>
-      <div className="absolute top-0 left-0 z-0 h-[100vh] w-screen">
-        <img
-          src={worldmap}
-          alt="world map"
-          className="w-full h-full sm:hidden block object-cover"
-        />
-      </div>
-      <section
-        className="relative flex sm:flex-row flex-col w-full h-screen mx-auto 
-        sm:bg-hero bg-hero-mobile overflow-hidden">
-        <div
-          className={`absolute inset-0 sm:top-[250px] top-[150px] 
-          lg:top-[150px] xl:top-[250px] ${styles.paddingX} 
-          max-w-7xl mx-auto flex flex-row items-start
-          justify-between gap-3`}>
-          <div className="flex flex-col justify-center items-center mt-5 ml-3">
-            <div className="w-5 h-5 rounded-full bg-[#0a0a0a] sm:hidden" />
-            <div className="w-1 sm:h-80 h-40 bw-gradient sm:hidden" />
-          </div>
+    <section id="top" className="mx-auto grid max-w-page gap-14 px-5 pb-20 pt-14 sm:px-8 lg:min-h-[calc(100svh-4rem)] lg:grid-cols-12 lg:items-center lg:gap-10 lg:pb-12 lg:pt-10">
+      <div className="lg:col-span-5">
+        <h1 className="text-[clamp(3rem,6.6vw,5.25rem)] font-semibold leading-[0.92] tracking-[-0.035em]">
+          <span className="block">Alejandro</span> <span className="block">Sobarzo</span>
+        </h1>
+        <p className="mt-6 text-xl font-medium tracking-tight">{t.hero.role}</p>
+        <p className="mt-3 max-w-[38ch] text-lg leading-relaxed text-ink-2">{t.hero.statement}</p>
 
-          <div>
-            <h1
-              className={`${styles.heroHeadText} text-eerieBlack font-poppins uppercase`}>
-              Hi, I'm{' '}
-              <span
-                className="sm:text-battleGray sm:text-[90px] 
-                text-eerieBlack text-[50px] font-mova
-                font-extrabold uppercase">
-                Alejandro sobarzo
-              </span>
-            </h1>
-            <p className={`${styles.heroSubText} mt-2 text-eerieBlack`}>
-            Ingeniero de Ejecución en Computación e Informática <br className="sm:block hidden" />
-            Full stack web developer.
-            </p>
-          </div>
-          <div
-            className="w-screen flex flex-col items-start 
-            justify-center sm:-ml-[3rem] xxs:mt-4"></div>
-
-          <div></div>
-        </div>
-
-        <div
-          className="absolute xs:bottom-10 bottom-32 w-full 
-          flex justify-center items-center">
-          <a href="#about">
-            <div
-              className="w-[35px] h-[64px] rounded-3xl border-4 
-            border-french border-dim flex
-            justify-center items-start p-2">
-              <motion.div
-                animate={{
-                  y: [0, 24, 0],
-                }}
-                transition={{
-                  duration: 1.5,
-                  repeat: Infinity,
-                  repeatType: 'loop',
-                }}
-                className="w-3 h-3 rounded-full bg-taupe mb-1"
-              />
-            </div>
+        <div className="mt-8 flex flex-wrap items-center gap-x-7 gap-y-4">
+          <a
+            href="#work"
+            className="bg-ink px-5 py-3 font-medium text-wall transition-colors hover:bg-ink/85"
+          >
+            {t.hero.seeWork}
+          </a>
+          <a
+            href="#contact"
+            className="py-3 font-medium underline decoration-line decoration-1 underline-offset-[6px] transition-colors hover:decoration-ink"
+          >
+            {t.hero.contact}
           </a>
         </div>
 
-        {/* Your image comes here.*/}
-        <div>
-          <img
-            className="absolute bottom-0 ml-[50vw] 
-            lg:ml-[75vw] md:ml-[60vw] xmd:ml-[60vw] 2xl:ml-[83vw]
-            sm:h-[90vh] md:h-[70vh] xl:h-[80vh]"
-            src={ale}
-            alt="alejandro"
-          />
+        <div className="mt-10">
+          <h2 className="text-sm font-medium text-ink-2">{t.hero.checklist}</h2>
+          <ol className="mt-3 border-t border-line">
+            {works.map((w, i) => (
+              <li key={w.id} className="border-b border-line">
+                <a
+                  href={`#${w.id}`}
+                  onMouseEnter={() => show(w.id)}
+                  onFocus={() => show(w.id)}
+                  aria-current={view.active === w.id ? 'true' : undefined}
+                  className="group grid grid-cols-[2.25rem_1fr_auto] items-baseline gap-x-3 py-3"
+                >
+                  <span className="tabular text-sm text-ink-2">{String(i + 1).padStart(2, '0')}</span>
+                  <span>
+                    <span
+                      className={`block font-semibold tracking-tight transition-colors lg:text-lg ${
+                        view.active === w.id ? 'text-ink' : 'lg:text-ink-2 group-hover:text-ink'
+                      }`}
+                    >
+                      {w.title}
+                    </span>
+                    <span className="mt-0.5 block text-sm text-ink-2">{w.medium}</span>
+                  </span>
+                  <span className="tabular text-sm text-ink-2">{w.year}</span>
+                </a>
+              </li>
+            ))}
+          </ol>
         </div>
-      </section>
-    </>
+      </div>
+
+      <figure className="hidden lg:col-span-7 lg:block" aria-hidden="true">
+        <div className="relative">
+          {works.map((w, i) => (
+            <div
+              key={w.id}
+              className={`plate-layer ${i === 0 ? 'relative' : 'absolute inset-0'}`}
+              data-state={view.active === w.id ? 'active' : view.prev === w.id ? 'prev' : 'idle'}
+            >
+              <Plate work={w} eager={i === 0} />
+            </div>
+          ))}
+        </div>
+        <figcaption className="mt-4 flex items-baseline gap-4 text-sm">
+          <span className="tabular text-ink-2">{number}</span>
+          <span className="font-semibold">{current.title}</span>
+          <span className="tabular text-ink-2">{current.year}</span>
+          <span className="ml-auto text-ink-2">{current.medium}</span>
+        </figcaption>
+      </figure>
+    </section>
   );
 };
 

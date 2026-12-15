@@ -1,155 +1,141 @@
-import { useState, useRef } from 'react';
-import { motion } from 'framer-motion';
+import { useState } from 'react';
 import emailjs from '@emailjs/browser';
-import { styles } from '../styles';
-import { SectionWrapper } from '../hoc';
-import { slideIn } from '../utils/motion';
-import { send, sendHover } from '../assets';
+import { useLang } from '../i18n';
+import { links } from '../content';
+import { ArrowIcon } from './Icons';
+
+const field =
+  'mt-2 block w-full border border-room-line bg-room-raised px-4 py-3 text-wall placeholder:text-room-muted transition-colors hover:border-room-muted focus:border-wall focus-visible:outline-offset-2';
 
 const Contact = () => {
-  const formRef = useRef();
-  const [form, setForm] = useState({
-    name: '',
-    email: '',
-    message: '',
-  });
-  const [loading, setLoading] = useState(false);
+  const { t } = useLang();
+  const [form, setForm] = useState({ name: '', email: '', message: '' });
+  const [status, setStatus] = useState('idle');
 
   const handleChange = (e) => {
     const { name, value } = e.target;
-
-    setForm({ ...form, [name]: value });
+    setForm((f) => ({ ...f, [name]: value }));
   };
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
-    setLoading(true);
-
-    // sign up on emailjs.com (select the gmail service and connect your account).
-    //click on create a new template then click on save.
-    emailjs
-      .send(
-        import.meta.env.VITE_SERVICE_ID, // paste your ServiceID here (you'll get one when your service is created).
-        import.meta.env.VITE_TEMPLATE_ID, // paste your TemplateID here (you'll find it under email templates).
+    setStatus('sending');
+    try {
+      await emailjs.send(
+        import.meta.env.VITE_SERVICE_ID,
+        import.meta.env.VITE_TEMPLATE_ID,
         {
           from_name: form.name,
-          to_name: import.meta.env.VITE_TO_NAME, // put your name here.
+          to_name: import.meta.env.VITE_TO_NAME,
           from_email: form.email,
-          to_email: import.meta.env.VITE_TO_EMAIL, //put your email here.
+          to_email: import.meta.env.VITE_TO_EMAIL,
           message: form.message,
         },
         import.meta.env.VITE_PUBLIC_KEY
-         //paste your Public Key here. You'll get it in your profile section.
-
-        
-      )
-      .then(
-        () => {
-          setLoading(false);
-          alert('Thank you. I will get back to you as soon as possible.');
-
-          setForm({
-            name: '',
-            email: '',
-            message: '',
-          });
-        },
-        (error) => {
-          setLoading(false);
-          console.log(error);
-          alert('Something went wrong. Please try again.');
-        }
       );
+      setStatus('success');
+      setForm({ name: '', email: '', message: '' });
+    } catch {
+      setStatus('error');
+    }
   };
 
-  return (
-    <div
-      className="-mt-[8rem] xl:flex-row flex-col-reverse 
-      flex gap-10 overflow-hidden">
-      <motion.div
-        variants={slideIn('left', 'tween', 0.2, 1)}
-        className="flex-[0.75] bg-jet p-8 rounded-2xl">
-        <p className={styles.sectionSubText}>Get in touch</p>
-        <h3 className={styles.sectionHeadTextLight}>Contact.</h3>
+  const sending = status === 'sending';
 
-        <form
-          ref={formRef}
-          onSubmit={handleSubmit}
-          className="mt-10 flex flex-col gap-6 font-poppins">
-          <label className="flex flex-col">
-            <span className="text-timberWolf font-medium mb-4">Your Name</span>
-            <input
-              type="text"
-              name="name"
-              value={form.name}
-              onChange={handleChange}
-              placeholder="What's your name?"
-              className="bg-eerieBlack py-4 px-6
-              placeholder:text-taupe
-              text-timberWolf rounded-lg outline-none
-              border-none font-medium"
-            />
-          </label>
-          <label className="flex flex-col">
-            <span className="text-timberWolf font-medium mb-4">Your Email</span>
-            <input
-              type="email"
-              name="email"
-              value={form.email}
-              onChange={handleChange}
-              placeholder="What's your email?"
-              className="bg-eerieBlack py-4 px-6
-              placeholder:text-taupe
-              text-timberWolf rounded-lg outline-none
-              border-none font-medium"
-            />
-          </label>
-          <label className="flex flex-col">
-            <span className="text-timberWolf font-medium mb-4">
-              Your Message
-            </span>
+  return (
+    <section id="contact" aria-labelledby="contact-title" className="room bg-room text-wall">
+      <div className="mx-auto grid max-w-page gap-12 px-5 py-20 sm:px-8 lg:grid-cols-12 lg:gap-10 lg:py-28">
+        <div className="lg:col-span-5">
+          <h2 id="contact-title" className="max-w-[14ch] text-[clamp(2.25rem,4.5vw,3.75rem)] font-semibold leading-[1.02] tracking-[-0.035em]">
+            {t.contact.heading}
+          </h2>
+          <p className="mt-6 max-w-[36ch] text-lg leading-relaxed text-room-muted">{t.contact.intro}</p>
+          <p className="mt-10 text-sm text-room-muted">{t.contact.elsewhere}</p>
+          <ul className="mt-2 flex gap-7">
+            {[
+              ['LinkedIn', links.linkedin],
+              ['GitHub', links.github],
+            ].map(([label, href]) => (
+              <li key={label}>
+                <a
+                  href={href}
+                  className="inline-flex items-center gap-1.5 font-medium underline decoration-room-line decoration-1 underline-offset-[6px] transition-colors hover:decoration-wall"
+                >
+                  {label}
+                  <ArrowIcon />
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        <form onSubmit={handleSubmit} className="space-y-6 lg:col-span-6 lg:col-start-7">
+          <div className="grid gap-6 sm:grid-cols-2">
+            <label className="block text-sm font-medium">
+              {t.contact.name}
+              <input
+                type="text"
+                name="name"
+                autoComplete="name"
+                required
+                maxLength={120}
+                value={form.name}
+                onChange={handleChange}
+                className={field}
+              />
+            </label>
+            <label className="block text-sm font-medium">
+              {t.contact.email}
+              <input
+                type="email"
+                name="email"
+                autoComplete="email"
+                required
+                maxLength={200}
+                value={form.email}
+                onChange={handleChange}
+                className={field}
+              />
+            </label>
+          </div>
+          <label className="block text-sm font-medium">
+            {t.contact.message}
             <textarea
-              rows="7"
               name="message"
+              rows={7}
+              required
+              maxLength={5000}
               value={form.message}
               onChange={handleChange}
-              placeholder="What's your message?"
-              className="bg-eerieBlack py-4 px-6
-              placeholder:text-taupe
-              text-timberWolf rounded-lg outline-none
-              border-none font-medium resize-none"
+              className={`${field} resize-y`}
             />
           </label>
 
-          <button
-            type="submit"
-            className="live-demo flex justify-center sm:gap-4 
-            gap-3 sm:text-[20px] text-[16px] text-timberWolf 
-            font-bold font-beckman items-center py-5
-            whitespace-nowrap sm:w-[130px] sm:h-[50px] 
-            w-[100px] h-[45px] rounded-[10px] bg-night 
-            hover:bg-battleGray hover:text-eerieBlack 
-            transition duration-[0.2s] ease-in-out"
-            onMouseOver={() => {
-              document
-                .querySelector('.contact-btn')
-                .setAttribute('src', sendHover);
-            }}
-            onMouseOut={() => {
-              document.querySelector('.contact-btn').setAttribute('src', send);
-            }}>
-            {loading ? 'Sending' : 'Send'}
-            <img
-              src={send}
-              alt="send"
-              className="contact-btn sm:w-[26px] sm:h-[26px] 
-              w-[23px] h-[23px] object-contain"
-            />
-          </button>
+          <div className="flex flex-wrap items-center gap-x-6 gap-y-4">
+            <button
+              type="submit"
+              disabled={sending}
+              className="bg-wall px-6 py-3 font-medium text-ink transition-colors hover:bg-wall/85 disabled:cursor-progress disabled:opacity-70"
+            >
+              {sending ? t.contact.sending : t.contact.send}
+            </button>
+            <p role="status" aria-live="polite" className="min-h-[1.5rem] max-w-[46ch] text-sm leading-relaxed">
+              {status === 'success' && t.contact.success}
+              {status === 'error' && (
+                <>
+                  {t.contact.error.split('LinkedIn')[0]}
+                  <a href={links.linkedin} className="underline underline-offset-4">
+                    LinkedIn
+                  </a>
+                  {t.contact.error.split('LinkedIn')[1]}
+                </>
+              )}
+            </p>
+          </div>
         </form>
-      </motion.div>
-    </div>
+      </div>
+    </section>
   );
 };
 
-export default SectionWrapper(Contact, 'contact');
+export default Contact;
