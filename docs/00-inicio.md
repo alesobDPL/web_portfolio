@@ -9,7 +9,7 @@ Portfolio bilingüe (EN/ES) de Alejandro Sobarzo: muestra sus proyectos reales y
 - **Lote en curso:** —
 - **Último avance:** rediseño publicado (EN por defecto con cambio a ES, casos de estudio de Rastro, FlowDesk, DocSense y PhoneCaseMaker, solo formulario de contacto) y proyecto adoptado con `proyecto-ordenado`.
 - **Bloqueos:** ninguno.
-- **Siguiente paso:** el propietario envía un mensaje de prueba desde el formulario del sitio en vivo y confirma que llega → propietario.
+- **Siguiente paso:** Propietario: enviar un mensaje de prueba desde el formulario del sitio en vivo y confirmar que llega.
 - **Última bitácora:** `privado/bitacora/2026-12-15-1647-adopcion.md` (repo privado).
 
 | Encargo | Lote | Estado | Siguiente paso |
