@@ -16,3 +16,8 @@ dist
 .claude/settings.local.json
 
 .claude/launch.json
+
+# build and test output
+dist-ssr
+playwright-report
+test-results

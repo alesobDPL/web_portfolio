@@ -2,15 +2,15 @@
 
 Portfolio bilingüe (EN/ES) de Alejandro Sobarzo: muestra sus proyectos reales y recibe contactos por formulario.
 
-## Estado actual · actualizado 2026-12-15
+## Estado actual · actualizado 2026-12-25
 
-- **Fase:** despliegue (en producción: https://www.alejandrosobarzo.cl)
-- **Funcionalidad activa:** ninguna. F1, el rediseño bilingüe, está en `main` (PR #1 y PR #2 mergeados; ver [hoja de ruta](hoja-de-ruta.md)).
-- **Lote en curso:** —
-- **Último avance:** rediseño publicado (EN por defecto con cambio a ES, casos de estudio de Rastro, FlowDesk, DocSense y PhoneCaseMaker, solo formulario de contacto) y proyecto adoptado con `proyecto-ordenado`.
+- **Fase:** despliegue de F2, a la espera del propietario (F1 en producción: https://www.alejandrosobarzo.cl)
+- **Funcionalidad activa:** F2, mejora integral ([spec](superpowers/specs/2026-12-24-mejora-integral-design.md) · [plan](superpowers/plans/2026-12-25-mejora-integral.md)), en `feat/mejora-integral`.
+- **Lote en curso:** ninguno; los cuatro lotes y las correcciones de la revisión final están integrados.
+- **Último avance:** F2 terminada en local: una URL por idioma con HTML completo, menú móvil, formulario accesible, textos corregidos, pruebas, CI y cabeceras de seguridad. 177 pruebas pasan y `npm audit` da 0. Implementó Sonnet 5.6 mientras Codex no esté disponible.
 - **Bloqueos:** ninguno.
-- **Siguiente paso:** Propietario: enviar un mensaje de prueba desde el formulario del sitio en vivo y confirmar que llega.
-- **Última bitácora:** `privado/bitacora/2026-12-15-1647-adopcion.md` (repo privado).
+- **Siguiente paso:** Propietario: confirmar las decisiones de F2 y autorizar el push de `feat/mejora-integral` para ver la CI y la preview de Vercel antes del merge.
+- **Última bitácora:** `privado/bitacora/2026-12-25-mejora-integral.md` (repo privado).
 
 | Encargo | Lote | Estado | Siguiente paso |
 | --- | --- | --- | --- |

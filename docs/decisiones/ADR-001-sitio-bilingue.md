@@ -2,7 +2,7 @@
 
 [Decisiones](README.md) · [Inicio](../00-inicio.md)
 
-**Estado:** Aprobado (2026-12-15)
+**Estado:** Aprobado (2026-12-15). La parte de una sola URL y `localStorage` fue reemplazada por [ADR-002](ADR-002-rutas-por-idioma.md) (2026-12-25)
 
 ## Contexto
 

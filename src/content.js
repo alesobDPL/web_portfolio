@@ -48,10 +48,11 @@ export const works = [
 export const stack = [
   { key: 'languages', items: ['TypeScript', 'JavaScript', 'Python', 'SQL'] },
   { key: 'frontend', items: ['React', 'Next.js', 'Tailwind CSS'] },
-  { key: 'backend', items: ['Node.js', 'Fastify', 'FastAPI', 'REST APIs'] },
+  { key: 'backend', items: ['Node.js', 'Fastify', 'FastAPI', 'REST APIs', 'Stripe'] },
   { key: 'data', items: ['PostgreSQL', 'MySQL', 'Prisma', 'ChromaDB'] },
-  { key: 'ai', items: ['OpenAI API', 'RAG with citations', 'Embeddings'] },
-  { key: 'delivery', items: ['Docker', 'GitHub Actions', 'Playwright', 'Vercel', 'Stripe'] },
+  // "rag" is a key of copy.*.stack.terms: the only name here that is translated.
+  { key: 'ai', items: ['OpenAI API', 'rag', 'Embeddings'] },
+  { key: 'delivery', items: ['Docker', 'GitHub Actions', 'Playwright', 'Vercel'] },
 ];
 
 export const copy = {
@@ -59,21 +60,23 @@ export const copy = {
     meta: {
       title: 'Alejandro Sobarzo · Full-stack developer',
       description:
-        'Full-stack developer in Chile. Rastro, FlowDesk, DocSense and PhoneCaseMaker: complete products with live demos and source code.',
+        'Full-stack developer in Chile. Four complete products with public source code, two of them live: Rastro, FlowDesk, DocSense and PhoneCaseMaker.',
+      jobTitle: 'Full-stack developer',
     },
-    nav: { work: 'Work', stack: 'Stack', about: 'About', contact: 'Contact', skip: 'Skip to content' },
+    nav: { work: 'Work', stack: 'Stack', about: 'About', contact: 'Contact', skip: 'Skip to content', label: 'Main', menu: 'Menu' },
     langLabel: 'Language',
     hero: {
       role: 'Full-stack developer · Chile',
       statement:
-        'I build complete products, from the data model and the API to the interface and the deploy, and I put them online so anyone can try them.',
+        'I build complete products, from the data model and the API to the interface and the deploy. The code is public, and two of them are live for you to try.',
       seeWork: 'See the work',
       contact: 'Write to me',
       checklist: 'On view',
+      live: 'Live demo',
     },
     work: {
       heading: 'Selected work',
-      intro: 'Four products I designed and built end to end. Each one has its source code public, and two of them run live.',
+      intro: 'Four products, with what I built in each one and what was hard about it. The source code is public, and two of them run live.',
       problem: 'The problem',
       built: 'What I built',
       hard: 'The hard part',
@@ -119,9 +122,9 @@ export const copy = {
           problem:
             'A custom product needs a design step, live pricing and a payment flow that can’t be faked from the browser.',
           built:
-            'Customers upload an image, place and resize it on the phone, choose colour, model and material with the price updating as they go, and check out with Stripe. Orders land in an admin dashboard behind authentication.',
+            'The shop and the case designer started from a public YouTube tutorial. On that base I built the admin dashboard, with sample orders that signed-in visitors can see but not change, permission checks on the server, and automated tests with CI.',
           hard:
-            'Turning the editor’s coordinates into the final printed design, and confirming payments through verified Stripe webhooks instead of trusting the client.',
+            'Recording each payment only once. Stripe can send the same event again, even twice at the same moment, so only the first one marks the order as paid and saves its addresses. The thank-you page waits for that confirmation instead of trusting the browser redirect.',
         },
       },
     },
@@ -136,13 +139,14 @@ export const copy = {
         ai: 'AI',
         delivery: 'Testing & delivery',
       },
+      terms: { rag: 'RAG with citations' },
     },
     about: {
       heading: 'About',
       body: [
         'I studied Computer Engineering (Ingeniería de Ejecución en Computación e Informática) at Universidad del Bío-Bío, in Chile.',
         'I’m drawn to problems where the hard part isn’t the screen but what sits behind it: data that has to stay private, workflows with several people in them, answers that have to be checkable.',
-        'I work across the stack and I care about finishing: tests, documentation and a demo anyone can open.',
+        'I work across the stack and I care about finishing: tests, documentation and code anyone can read.',
       ],
     },
     contact: {
@@ -156,6 +160,12 @@ export const copy = {
       success: 'Thanks, your message is on its way. I’ll reply by email.',
       error: 'Your message couldn’t be sent. Check your connection and try again, or reach me on LinkedIn.',
       elsewhere: 'Also on',
+      errors: {
+        nameRequired: 'Enter your name.',
+        emailRequired: 'Enter your email address.',
+        emailInvalid: 'Enter a valid email address, like name@example.com.',
+        messageRequired: 'Write a message.',
+      },
     },
     footer: { built: 'Designed and built by Alejandro Sobarzo.' },
   },
@@ -164,21 +174,23 @@ export const copy = {
     meta: {
       title: 'Alejandro Sobarzo · Desarrollador full stack',
       description:
-        'Desarrollador full stack en Chile. Rastro, FlowDesk, DocSense y PhoneCaseMaker: productos completos con demo en vivo y código fuente.',
+        'Desarrollador full stack en Chile. Cuatro productos completos con código público, dos de ellos en línea: Rastro, FlowDesk, DocSense y PhoneCaseMaker.',
+      jobTitle: 'Desarrollador full stack',
     },
-    nav: { work: 'Proyectos', stack: 'Stack', about: 'Sobre mí', contact: 'Contacto', skip: 'Ir al contenido' },
+    nav: { work: 'Proyectos', stack: 'Stack', about: 'Sobre mí', contact: 'Contacto', skip: 'Ir al contenido', label: 'Principal', menu: 'Menú' },
     langLabel: 'Idioma',
     hero: {
       role: 'Desarrollador full stack · Chile',
       statement:
-        'Construyo productos completos, desde el modelo de datos y la API hasta la interfaz y el despliegue, y los dejo en línea para que cualquiera los pruebe.',
+        'Construyo productos completos, desde el modelo de datos y la API hasta la interfaz y el despliegue. El código es público y dos están en línea para que los pruebes.',
       seeWork: 'Ver proyectos',
       contact: 'Escríbeme',
       checklist: 'En exhibición',
+      live: 'Demo en vivo',
     },
     work: {
       heading: 'Proyectos',
-      intro: 'Cuatro productos que diseñé y construí de punta a punta. Todos tienen el código público y dos están en línea.',
+      intro: 'Cuatro productos, con lo que construí en cada uno y lo que fue difícil. El código fuente es público y dos están en línea.',
       problem: 'El problema',
       built: 'Qué construí',
       hard: 'Lo difícil',
@@ -224,9 +236,9 @@ export const copy = {
           problem:
             'Un producto personalizado necesita un paso de diseño, precios en vivo y un pago que no se pueda falsear desde el navegador.',
           built:
-            'El cliente sube una imagen, la ubica y ajusta sobre el teléfono, elige color, modelo y material mientras el precio se actualiza, y paga con Stripe. Los pedidos llegan a un panel de administración protegido.',
+            'La tienda y el diseñador de carcasas partieron de un tutorial público de YouTube. Sobre esa base construí el panel de administración, con pedidos de ejemplo que los visitantes con sesión pueden ver pero no modificar, los permisos comprobados en el servidor y las pruebas automatizadas con integración continua.',
           hard:
-            'Convertir las coordenadas del editor en el diseño final que se imprime, y confirmar los pagos con webhooks de Stripe verificados en lugar de confiar en el cliente.',
+            'Registrar cada pago una sola vez. Stripe puede enviar el mismo evento de nuevo, incluso dos veces a la vez, así que solo el primero marca el pedido como pagado y guarda sus direcciones. La página de gracias espera esa confirmación en lugar de confiar en la redirección del navegador.',
         },
       },
     },
@@ -241,13 +253,14 @@ export const copy = {
         ai: 'IA',
         delivery: 'Pruebas y despliegue',
       },
+      terms: { rag: 'RAG con citas' },
     },
     about: {
       heading: 'Sobre mí',
       body: [
         'Soy Ingeniero de Ejecución en Computación e Informática de la Universidad del Bío-Bío, en Chile.',
         'Me atraen los problemas donde lo difícil no es la pantalla sino lo que hay detrás: datos que tienen que seguir siendo privados, flujos con varias personas involucradas, respuestas que se tienen que poder comprobar.',
-        'Trabajo en todo el stack y me importa terminar: pruebas, documentación y una demo que cualquiera pueda abrir.',
+        'Trabajo en todo el stack y me importa terminar: pruebas, documentación y código que cualquiera pueda leer.',
       ],
     },
     contact: {
@@ -261,6 +274,12 @@ export const copy = {
       success: 'Gracias, tu mensaje va en camino. Te respondo por correo.',
       error: 'No se pudo enviar tu mensaje. Revisa tu conexión y vuelve a intentarlo, o escríbeme por LinkedIn.',
       elsewhere: 'También en',
+      errors: {
+        nameRequired: 'Escribe tu nombre.',
+        emailRequired: 'Escribe tu correo.',
+        emailInvalid: 'Escribe un correo válido, como nombre@ejemplo.com.',
+        messageRequired: 'Escribe un mensaje.',
+      },
     },
     footer: { built: 'Diseñado y desarrollado por Alejandro Sobarzo.' },
   },

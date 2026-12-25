@@ -32,7 +32,6 @@
 
   html {
     scroll-behavior: smooth;
-    scroll-padding-top: 5rem;
     -webkit-text-size-adjust: 100%;
   }
 
@@ -57,6 +56,19 @@
   .room ::selection {
     background: theme('colors.wall');
     color: theme('colors.ink');
+  }
+
+  /*
+   * Room for the 64 px sticky header above anything scrolled to in main. As scroll-padding on html
+   * it would also apply to the header's own links, and tabbing through them would scroll the page.
+   */
+  :where(main, main section, main article) {
+    scroll-margin-top: 4rem;
+  }
+
+  /* A little more for what takes focus: the header's border and the focus ring must clear it too. */
+  :where(main :is(a, button, input, select, textarea, [tabindex])) {
+    scroll-margin-top: 4.5rem;
   }
 
   :focus-visible {

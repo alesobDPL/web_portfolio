@@ -14,12 +14,12 @@ const TextLink = ({ href, children }) => (
 );
 
 const Work = ({ work, index }) => {
-  const { t } = useLang();
+  const { lang, t } = useLang();
   const item = t.work.items[work.id];
   const number = String(index + 1).padStart(2, '0');
 
   return (
-    <article id={work.id} aria-labelledby={`${work.id}-title`} className="scroll-mt-20 border-t border-line pt-10 lg:pt-14">
+    <article id={work.id} aria-labelledby={`${work.id}-title`} className="border-t border-line pt-10 lg:pt-14">
       <div className="grid gap-8 lg:grid-cols-12 lg:gap-10">
         <div className="lg:col-span-7">
           <Plate work={work} />
@@ -39,7 +39,7 @@ const Work = ({ work, index }) => {
           </dl>
           <p className="mt-6 max-w-[42ch] text-xl leading-snug tracking-tight">{item.summary}</p>
           <div className="mt-7 flex flex-wrap gap-x-7 gap-y-3">
-            {work.demo && <TextLink href={work.demo}>{t.work.demo}</TextLink>}
+            {work.demo && <TextLink href={`${work.demo}/${lang}`}>{t.work.demo}</TextLink>}
             <TextLink href={work.source}>{t.work.source}</TextLink>
           </div>
         </div>
