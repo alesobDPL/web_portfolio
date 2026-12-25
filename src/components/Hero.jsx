@@ -51,12 +51,15 @@ const Hero = () => {
                 >
                   <span className="tabular text-sm text-ink-2">{String(i + 1).padStart(2, '0')}</span>
                   <span>
-                    <span
-                      className={`block font-semibold tracking-tight transition-colors lg:text-lg ${
-                        view.active === w.id ? 'text-ink' : 'lg:text-ink-2 group-hover:text-ink'
-                      }`}
-                    >
-                      {w.title}
+                    <span className="flex flex-wrap items-baseline gap-x-2">
+                      <span
+                        className={`font-semibold tracking-tight transition-colors lg:text-lg ${
+                          view.active === w.id ? 'text-ink' : 'lg:text-ink-2 group-hover:text-ink'
+                        }`}
+                      >
+                        {w.title}
+                      </span>{' '}
+                      {w.demo && <span className="text-sm text-ink-2">{t.hero.live}</span>}
                     </span>
                     <span className="mt-0.5 block text-sm text-ink-2">{w.medium}</span>
                   </span>
