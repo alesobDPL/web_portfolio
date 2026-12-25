@@ -48,10 +48,10 @@ export const works = [
 export const stack = [
   { key: 'languages', items: ['TypeScript', 'JavaScript', 'Python', 'SQL'] },
   { key: 'frontend', items: ['React', 'Next.js', 'Tailwind CSS'] },
-  { key: 'backend', items: ['Node.js', 'Fastify', 'FastAPI', 'REST APIs'] },
+  { key: 'backend', items: ['Node.js', 'Fastify', 'FastAPI', 'REST APIs', 'Stripe'] },
   { key: 'data', items: ['PostgreSQL', 'MySQL', 'Prisma', 'ChromaDB'] },
   { key: 'ai', items: ['OpenAI API', 'RAG with citations', 'Embeddings'] },
-  { key: 'delivery', items: ['Docker', 'GitHub Actions', 'Playwright', 'Vercel', 'Stripe'] },
+  { key: 'delivery', items: ['Docker', 'GitHub Actions', 'Playwright', 'Vercel'] },
 ];
 
 export const copy = {
@@ -59,17 +59,19 @@ export const copy = {
     meta: {
       title: 'Alejandro Sobarzo · Full-stack developer',
       description:
-        'Full-stack developer in Chile. Rastro, FlowDesk, DocSense and PhoneCaseMaker: complete products with live demos and source code.',
+        'Full-stack developer in Chile. Four complete products with public source code, two of them live: Rastro, FlowDesk, DocSense and PhoneCaseMaker.',
+      jobTitle: 'Full-stack developer',
     },
-    nav: { work: 'Work', stack: 'Stack', about: 'About', contact: 'Contact', skip: 'Skip to content' },
+    nav: { work: 'Work', stack: 'Stack', about: 'About', contact: 'Contact', skip: 'Skip to content', label: 'Main', menu: 'Menu' },
     langLabel: 'Language',
     hero: {
       role: 'Full-stack developer · Chile',
       statement:
-        'I build complete products, from the data model and the API to the interface and the deploy, and I put them online so anyone can try them.',
+        'I build complete products, from the data model and the API to the interface and the deploy. The code is public, and two of them are live for you to try.',
       seeWork: 'See the work',
       contact: 'Write to me',
       checklist: 'On view',
+      live: 'Live demo',
     },
     work: {
       heading: 'Selected work',
@@ -142,7 +144,7 @@ export const copy = {
       body: [
         'I studied Computer Engineering (Ingeniería de Ejecución en Computación e Informática) at Universidad del Bío-Bío, in Chile.',
         'I’m drawn to problems where the hard part isn’t the screen but what sits behind it: data that has to stay private, workflows with several people in them, answers that have to be checkable.',
-        'I work across the stack and I care about finishing: tests, documentation and a demo anyone can open.',
+        'I work across the stack and I care about finishing: tests, documentation and code anyone can read.',
       ],
     },
     contact: {
@@ -156,6 +158,12 @@ export const copy = {
       success: 'Thanks, your message is on its way. I’ll reply by email.',
       error: 'Your message couldn’t be sent. Check your connection and try again, or reach me on LinkedIn.',
       elsewhere: 'Also on',
+      errors: {
+        nameRequired: 'Enter your name.',
+        emailRequired: 'Enter your email address.',
+        emailInvalid: 'Enter a valid email address, like name@example.com.',
+        messageRequired: 'Write a message.',
+      },
     },
     footer: { built: 'Designed and built by Alejandro Sobarzo.' },
   },
@@ -164,17 +172,19 @@ export const copy = {
     meta: {
       title: 'Alejandro Sobarzo · Desarrollador full stack',
       description:
-        'Desarrollador full stack en Chile. Rastro, FlowDesk, DocSense y PhoneCaseMaker: productos completos con demo en vivo y código fuente.',
+        'Desarrollador full stack en Chile. Cuatro productos completos con código público, dos de ellos en línea: Rastro, FlowDesk, DocSense y PhoneCaseMaker.',
+      jobTitle: 'Desarrollador full stack',
     },
-    nav: { work: 'Proyectos', stack: 'Stack', about: 'Sobre mí', contact: 'Contacto', skip: 'Ir al contenido' },
+    nav: { work: 'Proyectos', stack: 'Stack', about: 'Sobre mí', contact: 'Contacto', skip: 'Ir al contenido', label: 'Principal', menu: 'Menú' },
     langLabel: 'Idioma',
     hero: {
       role: 'Desarrollador full stack · Chile',
       statement:
-        'Construyo productos completos, desde el modelo de datos y la API hasta la interfaz y el despliegue, y los dejo en línea para que cualquiera los pruebe.',
+        'Construyo productos completos, desde el modelo de datos y la API hasta la interfaz y el despliegue. El código es público y dos están en línea para que los pruebes.',
       seeWork: 'Ver proyectos',
       contact: 'Escríbeme',
       checklist: 'En exhibición',
+      live: 'Demo en vivo',
     },
     work: {
       heading: 'Proyectos',
@@ -247,7 +257,7 @@ export const copy = {
       body: [
         'Soy Ingeniero de Ejecución en Computación e Informática de la Universidad del Bío-Bío, en Chile.',
         'Me atraen los problemas donde lo difícil no es la pantalla sino lo que hay detrás: datos que tienen que seguir siendo privados, flujos con varias personas involucradas, respuestas que se tienen que poder comprobar.',
-        'Trabajo en todo el stack y me importa terminar: pruebas, documentación y una demo que cualquiera pueda abrir.',
+        'Trabajo en todo el stack y me importa terminar: pruebas, documentación y código que cualquiera pueda leer.',
       ],
     },
     contact: {
@@ -261,6 +271,12 @@ export const copy = {
       success: 'Gracias, tu mensaje va en camino. Te respondo por correo.',
       error: 'No se pudo enviar tu mensaje. Revisa tu conexión y vuelve a intentarlo, o escríbeme por LinkedIn.',
       elsewhere: 'También en',
+      errors: {
+        nameRequired: 'Escribe tu nombre.',
+        emailRequired: 'Escribe tu correo.',
+        emailInvalid: 'Escribe un correo válido, como nombre@ejemplo.com.',
+        messageRequired: 'Escribe un mensaje.',
+      },
     },
     footer: { built: 'Diseñado y desarrollado por Alejandro Sobarzo.' },
   },

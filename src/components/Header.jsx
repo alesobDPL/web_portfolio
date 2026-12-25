@@ -1,4 +1,4 @@
-import { useLang } from '../i18n';
+import { localePath, useLang } from '../i18n';
 import { links } from '../content';
 import { GitHubIcon, LinkedInIcon } from './Icons';
 
@@ -10,6 +10,13 @@ const Header = () => {
     ['about', t.nav.about],
     ['contact', t.nav.contact],
   ];
+
+  const switchLanguage = (event, code) => {
+    // Modified clicks (new tab, new window, download) stay with the browser.
+    if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    setLang(code);
+  };
 
   return (
     <header className="sticky top-0 z-30 border-b border-line bg-wall">
@@ -24,7 +31,7 @@ const Header = () => {
           Alejandro Sobarzo
         </a>
 
-        <nav aria-label="Main" className="hidden md:block">
+        <nav aria-label={t.nav.label} className="hidden md:block">
           <ul className="flex gap-7 text-[0.9375rem] text-ink-2">
             {nav.map(([id, label]) => (
               <li key={id}>
@@ -40,18 +47,19 @@ const Header = () => {
           {['en', 'es'].map((code, i) => (
             <span key={code} className="flex items-center">
               {i > 0 && <span className="px-1 text-line" aria-hidden="true">/</span>}
-              <button
-                type="button"
+              <a
+                href={localePath(code)}
                 lang={code}
-                aria-pressed={lang === code}
+                hrefLang={code}
+                aria-current={lang === code ? 'true' : undefined}
                 aria-label={code === 'en' ? 'English' : 'Español'}
-                onClick={() => setLang(code)}
+                onClick={(event) => switchLanguage(event, code)}
                 className={`px-1.5 py-2 uppercase transition-colors ${
                   lang === code ? 'text-ink underline decoration-1 underline-offset-[6px]' : 'text-ink-2 hover:text-ink'
                 }`}
               >
                 {code}
-              </button>
+              </a>
             </span>
           ))}
         </div>

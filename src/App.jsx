@@ -7,8 +7,8 @@ import About from './components/About';
 import Contact from './components/Contact';
 import Footer from './components/Footer';
 
-const App = () => (
-  <LangProvider>
+const App = ({ initialLang }) => (
+  <LangProvider initialLang={initialLang}>
     <Header />
     <main id="main" tabIndex={-1} className="focus:outline-none">
       <Hero />

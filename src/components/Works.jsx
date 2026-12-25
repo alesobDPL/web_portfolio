@@ -19,7 +19,7 @@ const Work = ({ work, index }) => {
   const number = String(index + 1).padStart(2, '0');
 
   return (
-    <article id={work.id} aria-labelledby={`${work.id}-title`} className="scroll-mt-20 border-t border-line pt-10 lg:pt-14">
+    <article id={work.id} aria-labelledby={`${work.id}-title`} className="border-t border-line pt-10 lg:pt-14">
       <div className="grid gap-8 lg:grid-cols-12 lg:gap-10">
         <div className="lg:col-span-7">
           <Plate work={work} />
