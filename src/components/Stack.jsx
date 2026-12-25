@@ -20,7 +20,7 @@ const Stack = () => {
               <dd className="mt-3">
                 <ul className="space-y-1.5 text-lg tracking-tight">
                   {group.items.map((item) => (
-                    <li key={item}>{item}</li>
+                    <li key={item}>{t.stack.terms[item] ?? item}</li>
                   ))}
                 </ul>
               </dd>

@@ -50,7 +50,8 @@ export const stack = [
   { key: 'frontend', items: ['React', 'Next.js', 'Tailwind CSS'] },
   { key: 'backend', items: ['Node.js', 'Fastify', 'FastAPI', 'REST APIs', 'Stripe'] },
   { key: 'data', items: ['PostgreSQL', 'MySQL', 'Prisma', 'ChromaDB'] },
-  { key: 'ai', items: ['OpenAI API', 'RAG with citations', 'Embeddings'] },
+  // "rag" is a key of copy.*.stack.terms: the only name here that is translated.
+  { key: 'ai', items: ['OpenAI API', 'rag', 'Embeddings'] },
   { key: 'delivery', items: ['Docker', 'GitHub Actions', 'Playwright', 'Vercel'] },
 ];
 
@@ -138,6 +139,7 @@ export const copy = {
         ai: 'AI',
         delivery: 'Testing & delivery',
       },
+      terms: { rag: 'RAG with citations' },
     },
     about: {
       heading: 'About',
@@ -251,6 +253,7 @@ export const copy = {
         ai: 'IA',
         delivery: 'Pruebas y despliegue',
       },
+      terms: { rag: 'RAG con citas' },
     },
     about: {
       heading: 'Sobre mí',
