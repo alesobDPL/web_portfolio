@@ -2,14 +2,14 @@
 
 Portfolio bilingüe (EN/ES) de Alejandro Sobarzo: muestra sus proyectos reales y recibe contactos por formulario.
 
-## Estado actual · actualizado 2026-12-15
+## Estado actual · actualizado 2026-12-25
 
-- **Fase:** despliegue (en producción: https://www.alejandrosobarzo.cl)
-- **Funcionalidad activa:** ninguna. F1, el rediseño bilingüe, está en `main` (PR #1 y PR #2 mergeados; ver [hoja de ruta](hoja-de-ruta.md)).
-- **Lote en curso:** —
+- **Fase:** implementación de F2 (F1 en producción: https://www.alejandrosobarzo.cl)
+- **Funcionalidad activa:** F2, mejora integral ([spec](superpowers/specs/2026-12-24-mejora-integral-design.md) · [plan](superpowers/plans/2026-12-25-mejora-integral.md)), en `feat/mejora-integral`.
+- **Lote en curso:** 0. Implementan subagentes Sonnet 5.6 mientras Codex no esté disponible (indicación del propietario, 2026-12-25).
 - **Último avance:** rediseño publicado (EN por defecto con cambio a ES, casos de estudio de Rastro, FlowDesk, DocSense y PhoneCaseMaker, solo formulario de contacto) y proyecto adoptado con `proyecto-ordenado`.
 - **Bloqueos:** ninguno.
-- **Siguiente paso:** Propietario: enviar un mensaje de prueba desde el formulario del sitio en vivo y confirmar que llega.
+- **Siguiente paso:** Claude: ejecutar los lotes del plan de F2, auditar e integrar en la rama.
 - **Última bitácora:** `privado/bitacora/2026-12-15-1647-adopcion.md` (repo privado).
 
 | Encargo | Lote | Estado | Siguiente paso |

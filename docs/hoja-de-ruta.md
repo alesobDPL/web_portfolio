@@ -9,6 +9,7 @@ Estado: **Aprobado** (2026-12-15) para F1, que ya está en producción; lo demá
 | # | Funcionalidad | Depende de | Terminada cuando | Estado | Spec · Plan · Rama |
 | --- | --- | --- | --- | --- | --- |
 | F1 | Rediseño bilingüe (EN/ES), hero de texto, casos de estudio de proyectos reales, solo formulario de contacto | — | El sitio en www.alejandrosobarzo.cl muestra EN por defecto, cambia a ES y el formulario envía | en main | PR #1 y PR #2 en GitHub (`redesign-portfolio`, `fix-www-urls`) |
+| F2 | Mejora integral: una URL por idioma pre-renderizada, móvil, textos exactos, formulario accesible, pruebas y CI | F1 | Se cumple "Terminada cuando" del spec | en curso | [Spec](superpowers/specs/2026-12-24-mejora-integral-design.md) · [Plan](superpowers/plans/2026-12-25-mejora-integral.md) · `feat/mejora-integral` |
 
 <!-- Estados: pendiente | diseño | plan | en curso | integrada | en main | descartada. -->
 
