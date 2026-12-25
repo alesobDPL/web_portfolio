@@ -39,8 +39,8 @@ const expectLanguage = async (page, lang) => {
   await expect(page.locator('header a[aria-current]')).toHaveCount(1);
 };
 
-// A click where the pointer is. locator.click() would scroll first: with scroll-padding-top,
-// Playwright takes the sticky header for covered, which no visitor's click does.
+// A click where the pointer is, as a visitor makes it. locator.click() may first scroll its target
+// into view, and these tests are about where the page stays.
 const clickInPlace = async (page, locator) => {
   const box = await locator.boundingBox();
   await page.mouse.click(box.x + box.width / 2, box.y + box.height / 2);

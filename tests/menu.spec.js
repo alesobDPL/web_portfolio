@@ -238,9 +238,6 @@ test.describe('mobile menu', () => {
           }
           expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
         };
-        // The terminal plate in #work is wider than 320 px on its own: keep it out of the scroll check.
-        if (width === 320) await page.locator('#work').evaluate((el) => (el.hidden = true));
-
         // Name, EN, ES and the button share one line (the skip link waits above the screen).
         await check(5);
         const bar = await banner(page)
@@ -368,7 +365,7 @@ test.describe('keyboard focus and the sticky header', () => {
       stops += 1;
       const focused = page.locator(':focus');
       const name = await focused.evaluate((el) => el.outerHTML.slice(0, 80));
-      expect(await belowHeader(focused), name).toBeGreaterThan(-2);
+      expect(await belowHeader(focused), name).toBeGreaterThanOrEqual(0);
     }
     expect(stops).toBeGreaterThan(10);
     expect(problems).toEqual([]);
@@ -386,7 +383,7 @@ test.describe('keyboard focus and the sticky header', () => {
     await page.keyboard.press('Shift+Tab');
 
     await expect(target).toBeFocused();
-    expect(await belowHeader(target)).toBeGreaterThan(-2);
+    expect(await belowHeader(target)).toBeGreaterThanOrEqual(0);
     expect(problems).toEqual([]);
   });
 

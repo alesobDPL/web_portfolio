@@ -24,6 +24,8 @@ export default defineConfig({
     command: `npm run build && npm run preview -- --port ${port} --strictPort`,
     url: baseURL,
     reuseExistingServer: false,
+    // The command builds first, which can pass the default minute on a slow or busy machine.
+    timeout: 120_000,
     // These take precedence over any local .env file, so no real account is ever used.
     env: {
       VITE_SERVICE_ID: 'test_service',

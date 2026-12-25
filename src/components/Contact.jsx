@@ -130,6 +130,8 @@ const Contact = () => {
     label: t.contact[name],
     value: form[name],
     error: errors[name] && t.contact.errors[errorKeys[name][errors[name]]],
+    // What is typed while sending would be lost when the form empties. Unlike disabled, this keeps focus.
+    readOnly: sending,
     onChange: handleChange,
     onBlur: handleBlur,
   });

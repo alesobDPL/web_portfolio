@@ -311,6 +311,47 @@ test('while sending, a second attempt does nothing and focus is kept', async ({ 
   expect(problems).toEqual([]);
 });
 
+for (const [outcome, status] of [
+  ['success', 200],
+  ['failure', 500],
+]) {
+  test(`fields are read-only while sending, then editable again after a ${outcome}`, async ({ page, problems }) => {
+    // Registered first, so it answers after holdEmails lets the request go.
+    await page.route(EMAILJS, (route) =>
+      route.fulfill({ status, headers: { 'access-control-allow-origin': '*' }, body: 'Answer' }),
+    );
+    const held = await holdEmails(page);
+    const fields = await open(page);
+    const boxes = [fields.name, fields.email, fields.message];
+    await fillAll(fields);
+    for (const box of boxes) await expect(box).toBeEditable();
+
+    await fields.button.click();
+    await expect(fields.button).toHaveText(languages.en.sending);
+
+    for (const box of boxes) {
+      await expect(box).not.toBeEditable();
+      await box.focus();
+      await expect(box).toBeFocused();
+      await page.keyboard.type('more');
+      await page.keyboard.press('Backspace');
+    }
+    await expectValues(fields, typed);
+    // Still able to submit from a field; the guard keeps it to one request.
+    await fields.name.press('Enter');
+
+    held.release();
+    await expect(fields.status).toHaveText(languages.en[outcome]);
+    await expectValues(fields, status === 200 ? { name: '', email: '', message: '' } : typed);
+    for (const box of boxes) await expect(box).toBeEditable();
+    await fields.message.press('End');
+    await fields.message.pressSequentially('!');
+    await expect(fields.message).toHaveValue(status === 200 ? '!' : `${typed.message}!`);
+    expect(held.requests).toBe(1);
+    expect(problems).toEqual(status === 200 ? [] : [expect.stringContaining('Failed to load resource')]);
+  });
+}
+
 test('two submits in the same tick send once', async ({ page, emails, problems }) => {
   const fields = await open(page);
   await fillAll(fields);
@@ -386,35 +427,31 @@ test('the whole flow works with the keyboard alone', async ({ page, emails, prob
   expect(problems).toEqual([]);
 });
 
-// The second case drops the page-wide offset, so the fields must clear the header by themselves.
-for (const padding of ['', '0px']) {
-  test(`the field that takes the focus is not under the header (${padding || 'page offset'})`, async ({ page, problems }) => {
-    // Short enough for the page to scroll the first field behind the header.
-    await page.setViewportSize({ width: page.viewportSize().width, height: 500 });
-    const fields = await open(page);
-    await page.evaluate(() => document.fonts.ready);
-    await page.evaluate((value) => (document.documentElement.style.scrollPaddingTop = value), padding);
-    // How far the label of the first field sits below the header.
-    const clearance = () =>
-      page.evaluate(
-        () =>
-          document.querySelector('label[for="contact-name"]').getBoundingClientRect().top -
-          document.querySelector('header').getBoundingClientRect().bottom,
-      );
-    await fields.name.evaluate((el) =>
-      window.scrollBy({ top: el.getBoundingClientRect().top - 10, behavior: 'instant' }),
+test('the field that takes the focus is not under the header', async ({ page, problems }) => {
+  // Short enough for the page to scroll the first field behind the header.
+  await page.setViewportSize({ width: page.viewportSize().width, height: 500 });
+  const fields = await open(page);
+  await page.evaluate(() => document.fonts.ready);
+  // How far the label of the first field sits below the header.
+  const clearance = () =>
+    page.evaluate(
+      () =>
+        document.querySelector('label[for="contact-name"]').getBoundingClientRect().top -
+        document.querySelector('header').getBoundingClientRect().bottom,
     );
-    expect(await clearance()).toBeLessThan(0);
-    const box = await fields.button.boundingBox();
-    expect(box.y + box.height).toBeLessThan(500);
+  await fields.name.evaluate((el) =>
+    window.scrollBy({ top: el.getBoundingClientRect().top - 10, behavior: 'instant' }),
+  );
+  expect(await clearance()).toBeLessThan(0);
+  const box = await fields.button.boundingBox();
+  expect(box.y + box.height).toBeLessThan(500);
 
-    await page.mouse.click(box.x + box.width / 2, box.y + box.height / 2);
+  await page.mouse.click(box.x + box.width / 2, box.y + box.height / 2);
 
-    await expect(fields.name).toBeFocused();
-    await expect.poll(clearance).toBeGreaterThanOrEqual(0);
-    expect(problems).toEqual([]);
-  });
-}
+  await expect(fields.name).toBeFocused();
+  await expect.poll(clearance).toBeGreaterThanOrEqual(0);
+  expect(problems).toEqual([]);
+});
 
 test('field borders use the field colour, and the wall colour on error', async ({ page, problems }) => {
   const fields = await open(page);
