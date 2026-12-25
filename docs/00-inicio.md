@@ -8,8 +8,8 @@ Portfolio bilingüe (EN/ES) de Alejandro Sobarzo: muestra sus proyectos reales y
 - **Funcionalidad activa:** ninguna; F2, mejora integral, terminada ([spec](superpowers/specs/2026-12-24-mejora-integral-design.md) · [plan](superpowers/plans/2026-12-25-mejora-integral.md)).
 - **Lote en curso:** ninguno.
 - **Último avance:** F2 publicada con el PR 3 y comprobada en vivo: páginas, redirecciones, cabeceras, menú, idiomas y validación del formulario.
-- **Bloqueos:** ninguno.
-- **Siguiente paso:** Propietario: enviar un mensaje real desde el formulario en vivo y confirmar que llega (EmailJS pasó de la versión 3 a la 5).
+- **Bloqueos:** el formulario en vivo no envía: EmailJS perdió la autorización de Gmail y el propietario debe reconectarla. No es un fallo del código.
+- **Siguiente paso:** Propietario: reconectar Gmail en EmailJS. Claude: repetir después el envío de prueba.
 - **Última bitácora:** `privado/bitacora/2026-12-25-mejora-integral.md` (repo privado).
 
 | Encargo | Lote | Estado | Siguiente paso |
