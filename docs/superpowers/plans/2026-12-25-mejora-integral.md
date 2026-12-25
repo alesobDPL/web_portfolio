@@ -51,7 +51,7 @@
 
 ### T2: Dos idiomas con URL propia, pre-render, SEO y textos
 
-**Files:** Modify `index.html`, `src/main.jsx`, `src/App.jsx`, `src/i18n.jsx`, `src/content.js`, `src/index.css`, `src/components/Header.jsx` (solo el selector y la etiqueta de `nav`), `src/components/Footer.jsx`, `src/components/Works.jsx` (solo quitar `scroll-mt-20`), `public/sitemap.xml`, `package.json` (script `build`). Create `src/entry-server.jsx`, `src/head.js`, `scripts/prerender.mjs`, `public/apple-touch-icon.png`, `tests/languages.spec.js`, `tests/seo.spec.js`.
+**Files:** Modify `index.html`, `src/main.jsx`, `src/App.jsx`, `src/i18n.jsx`, `src/content.js`, `src/index.css`, `src/components/Header.jsx` (solo el selector y la etiqueta de `nav`), `src/components/Footer.jsx`, `src/components/Works.jsx` (solo quitar `scroll-mt-20`), `public/sitemap.xml`, `package.json` (`build`, `engines`), `vite.config.js`. Create `src/entry-server.jsx`, `src/head.js`, `scripts/prerender.mjs`, `public/apple-touch-icon.png`, `tests/languages.spec.js`, `tests/seo.spec.js`.
 
 **Produces:**
 - `src/i18n.jsx`: `localePath(lang)` → `'/'` o `'/es/'`; `langFromPath(pathname)` → `'en' | 'es'`; `<LangProvider initialLang>`; `useLang()` → `{ lang, setLang, t }`.
@@ -76,6 +76,7 @@ Los textos de `hero.statement`, `meta.description` y el último párrafo de `abo
 - [ ] Pruebas: cambio en ambos sentidos, atrás, clic con el hash `#stack`, scroll conservado, `/es/` directo sin parpadeo en inglés, `problems` vacío en ambas rutas.
 - [ ] `build` = cliente, bundle de servidor en `dist-ssr/` y `scripts/prerender.mjs`, que escribe `dist/index.html` y `dist/es/index.html`, precarga la fuente latina y borra `dist-ssr/`. Falla con código distinto de 0 si algún marcador queda sin reemplazar. `npm run dev` sigue sirviendo `/` y `/es/`.
 - [ ] Pie: el primer render usa `__BUILD_YEAR__` y un efecto pone el año real. Prueba con el reloj en 2031: muestra 2031 y `problems` vacío.
+- [ ] `vite.config.js`: el preview responde 404 a lo que no existe (`appType: "mpa"` solo con `isPreview`), para que las pruebas detecten archivos ausentes. `package.json`: `engines.node` `>=22.12.0`, la versión mínima de Vite 8, para que Vercel no use una anterior.
 - [ ] `scroll-padding-top: 4rem` y sin `scroll-mt-20` duplicado: `#contact` queda justo bajo la cabecera. Sitemap con las dos URLs y sus alternativas. Icono de 180×180 generado desde `favicon.svg`.
 
 ### T3: Menú móvil

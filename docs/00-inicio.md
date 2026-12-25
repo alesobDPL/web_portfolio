@@ -6,7 +6,7 @@ Portfolio bilingüe (EN/ES) de Alejandro Sobarzo: muestra sus proyectos reales y
 
 - **Fase:** implementación de F2 (F1 en producción: https://www.alejandrosobarzo.cl)
 - **Funcionalidad activa:** F2, mejora integral ([spec](superpowers/specs/2026-12-24-mejora-integral-design.md) · [plan](superpowers/plans/2026-12-25-mejora-integral.md)), en `feat/mejora-integral`.
-- **Lote en curso:** 0. Implementan subagentes Sonnet 5.6 mientras Codex no esté disponible (indicación del propietario, 2026-12-25).
+- **Lote en curso:** 1 (lote 0 integrado). Implementan subagentes Sonnet 5.6 mientras Codex no esté disponible (indicación del propietario, 2026-12-25).
 - **Último avance:** rediseño publicado (EN por defecto con cambio a ES, casos de estudio de Rastro, FlowDesk, DocSense y PhoneCaseMaker, solo formulario de contacto) y proyecto adoptado con `proyecto-ordenado`.
 - **Bloqueos:** ninguno.
 - **Siguiente paso:** Claude: ejecutar los lotes del plan de F2, auditar e integrar en la rama.
