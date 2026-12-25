@@ -4,12 +4,12 @@ Portfolio bilingüe (EN/ES) de Alejandro Sobarzo: muestra sus proyectos reales y
 
 ## Estado actual · actualizado 2026-12-25
 
-- **Fase:** despliegue de F2, a la espera del propietario (F1 en producción: https://www.alejandrosobarzo.cl)
-- **Funcionalidad activa:** F2, mejora integral ([spec](superpowers/specs/2026-12-24-mejora-integral-design.md) · [plan](superpowers/plans/2026-12-25-mejora-integral.md)), en `feat/mejora-integral`.
-- **Lote en curso:** ninguno; los cuatro lotes y las correcciones de la revisión final están integrados.
-- **Último avance:** F2 terminada en local: una URL por idioma con HTML completo, menú móvil, formulario accesible, textos corregidos, pruebas, CI y cabeceras de seguridad. 177 pruebas pasan y `npm audit` da 0. Implementó Sonnet 5.6 mientras Codex no esté disponible.
+- **Fase:** F2 en producción desde el 2026-12-25: https://www.alejandrosobarzo.cl
+- **Funcionalidad activa:** ninguna; F2, mejora integral, terminada ([spec](superpowers/specs/2026-12-24-mejora-integral-design.md) · [plan](superpowers/plans/2026-12-25-mejora-integral.md)).
+- **Lote en curso:** ninguno.
+- **Último avance:** F2 publicada con el PR 3 y comprobada en vivo: páginas, redirecciones, cabeceras, menú, idiomas y validación del formulario.
 - **Bloqueos:** ninguno.
-- **Siguiente paso:** Propietario: confirmar las decisiones de F2 y autorizar el push de `feat/mejora-integral` para ver la CI y la preview de Vercel antes del merge.
+- **Siguiente paso:** Propietario: enviar un mensaje real desde el formulario en vivo y confirmar que llega (EmailJS pasó de la versión 3 a la 5).
 - **Última bitácora:** `privado/bitacora/2026-12-25-mejora-integral.md` (repo privado).
 
 | Encargo | Lote | Estado | Siguiente paso |
