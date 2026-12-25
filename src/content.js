@@ -37,7 +37,7 @@ export const works = [
   {
     id: 'phonecasemaker',
     title: 'PhoneCaseMaker',
-    year: '2024',
+    year: '2024–2026',
     medium: 'Next.js · Prisma · PostgreSQL · Stripe',
     plate: { kind: 'image', src: phonecasemaker, width: 1280, height: 800 },
     demo: 'https://phonecase.alejandrosobarzo.cl',
