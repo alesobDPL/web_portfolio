@@ -7,9 +7,9 @@ Portfolio bilingüe (EN/ES) de Alejandro Sobarzo: muestra sus proyectos reales y
 - **Fase:** F2 en producción desde el 2026-12-25: https://www.alejandrosobarzo.cl
 - **Funcionalidad activa:** ninguna; F2, mejora integral, terminada ([spec](superpowers/specs/2026-12-24-mejora-integral-design.md) · [plan](superpowers/plans/2026-12-25-mejora-integral.md)).
 - **Lote en curso:** ninguno.
-- **Último avance:** F2 publicada con el PR 3 y comprobada en vivo: páginas, redirecciones, cabeceras, menú, idiomas y validación del formulario.
-- **Bloqueos:** el formulario en vivo no envía: EmailJS perdió la autorización de Gmail y el propietario debe reconectarla. No es un fallo del código.
-- **Siguiente paso:** Propietario: reconectar Gmail en EmailJS. Claude: repetir después el envío de prueba.
+- **Último avance:** el formulario en vivo vuelve a enviar: Gmail reconectado en EmailJS y mensaje de prueba recibido el 2026-12-25.
+- **Bloqueos:** ninguno.
+- **Siguiente paso:** Propietario: decidir si se diseña el envío propio con una función de Vercel (Propuesto) en lugar de EmailJS.
 - **Última bitácora:** `privado/bitacora/2026-12-25-mejora-integral.md` (repo privado).
 
 | Encargo | Lote | Estado | Siguiente paso |
