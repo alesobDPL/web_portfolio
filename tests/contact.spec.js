@@ -208,6 +208,40 @@ test('clicking Send from an invalid field is not lost to the layout shift', asyn
   expect(problems).toEqual([]);
 });
 
+// Safari on macOS does not focus a button on click. A dispatched event has no default action either,
+// so here too only the button's own handler can move the focus.
+test('pressing Send focuses it, so leaving a field for it adds no error', async ({ page, emails, problems }) => {
+  const fields = await open(page);
+  await fields.email.fill('ada');
+  await expect(fields.email).toBeFocused();
+
+  const prevented = await fields.button.evaluate(
+    (button) => !button.dispatchEvent(new MouseEvent('mousedown', { bubbles: true, cancelable: true })),
+  );
+
+  await expect(fields.button).toBeFocused();
+  // Or Safari would then take the focus away again.
+  expect(prevented).toBe(true);
+  await expectNoError(fields.email);
+
+  await fields.button.click();
+  await expectError(fields.email, languages.en.errors.invalid);
+  expect(emails).toEqual([]);
+  expect(problems).toEqual([]);
+});
+
+test('a mouse click on Send from a field draws no focus ring', async ({ page, problems }) => {
+  const fields = await open(page);
+  await fillAll(fields);
+
+  await fields.button.click();
+
+  await expect(fields.button).toBeFocused();
+  await expect(fields.button).toHaveCSS('outline-style', 'none');
+  await expect(fields.status).toHaveText(languages.en.success);
+  expect(problems).toEqual([]);
+});
+
 test('errors are translated on a language switch and the text stays', async ({ page, problems }) => {
   const values = { name: 'Ada', email: 'ada@', message: '' };
   const en = await open(page);

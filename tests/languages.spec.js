@@ -1,5 +1,7 @@
 import { test, expect } from './fixtures.js';
 
+const SITE = 'https://www.alejandrosobarzo.cl';
+
 const languages = {
   en: {
     path: '/',
@@ -7,6 +9,9 @@ const languages = {
     title: 'Alejandro Sobarzo · Full-stack developer',
     description: /^Full-stack developer in Chile\./,
     heading: 'Selected work',
+    locale: 'en_US',
+    alternateLocale: 'es_CL',
+    image: `${SITE}/og.png`,
   },
   es: {
     path: '/es/',
@@ -14,6 +19,9 @@ const languages = {
     title: 'Alejandro Sobarzo · Desarrollador full stack',
     description: /^Desarrollador full stack en Chile\./,
     heading: 'Proyectos',
+    locale: 'es_CL',
+    alternateLocale: 'en_US',
+    image: `${SITE}/og-es.png`,
   },
 };
 
@@ -28,9 +36,21 @@ const open = async (page, url) => {
   });
 };
 
+// What a share menu or a reader takes from the head must be that of the language on screen.
+const expectHead = async (page, lang) => {
+  const { path, title, description, locale, alternateLocale, image } = languages[lang];
+  await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', `${SITE}${path}`);
+  const openGraph = { url: `${SITE}${path}`, title, locale, 'locale:alternate': alternateLocale, image };
+  for (const [property, content] of Object.entries(openGraph)) {
+    await expect(page.locator(`meta[property="og:${property}"]`)).toHaveAttribute('content', content);
+  }
+  await expect(page.locator('meta[property="og:description"]')).toHaveAttribute('content', description);
+};
+
 const expectLanguage = async (page, lang) => {
   const { path, title, description, heading } = languages[lang];
   await expect(page).toHaveURL((url) => url.pathname === path);
+  await expectHead(page, lang);
   await expect(page.locator('html')).toHaveAttribute('lang', lang);
   await expect(page).toHaveTitle(title);
   await expect(page.locator('meta[name="description"]')).toHaveAttribute('content', description);

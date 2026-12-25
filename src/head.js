@@ -1,6 +1,5 @@
 import latinFont from './assets/fonts/schibsted-grotesk-latin.woff2?url';
 import { copy, links } from './content';
-import { localePath } from './i18n.jsx';
 
 const SITE = 'https://www.alejandrosobarzo.cl';
 const OG = {
@@ -8,20 +7,14 @@ const OG = {
   es: { locale: 'es_CL', image: '/og-es.png' },
 };
 
-const ENTITIES = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' };
-const escapeHtml = (value) => String(value).replace(/[&<>"']/g, (char) => ENTITIES[char]);
+// The URL decides the language: English at the root, Spanish under /es/.
+export const localePath = (lang) => (lang === 'es' ? '/es/' : '/');
 
-const tag = (name, attributes) =>
-  `<${name} ${Object.entries(attributes)
-    .map(([key, value]) => `${key}="${escapeHtml(value)}"`)
-    .join(' ')} />`;
-
-export const headTags = (lang) => {
-  const { title, description, jobTitle } = copy[lang].meta;
+// The head values that change with the language: prerendered, and updated in place on a switch.
+export const localeHead = (lang) => {
+  const { title, description } = copy[lang].meta;
   const url = SITE + localePath(lang);
-  const alternates = [...Object.keys(copy).map((code) => [code, code]), ['x-default', 'en']];
   const otherLocales = Object.keys(copy).filter((code) => code !== lang);
-
   const openGraph = [
     ['type', 'website'],
     ['url', url],
@@ -33,6 +26,21 @@ export const headTags = (lang) => {
     ['locale', OG[lang].locale],
     ...otherLocales.map((code) => ['locale:alternate', OG[code].locale]),
   ];
+  return { title, description, url, openGraph };
+};
+
+const ENTITIES = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' };
+const escapeHtml = (value) => String(value).replace(/[&<>"']/g, (char) => ENTITIES[char]);
+
+const tag = (name, attributes) =>
+  `<${name} ${Object.entries(attributes)
+    .map(([key, value]) => `${key}="${escapeHtml(value)}"`)
+    .join(' ')} />`;
+
+export const headTags = (lang) => {
+  const { title, description, url, openGraph } = localeHead(lang);
+  const { jobTitle } = copy[lang].meta;
+  const alternates = [...Object.keys(copy).map((code) => [code, code]), ['x-default', 'en']];
 
   const person = {
     '@context': 'https://schema.org',

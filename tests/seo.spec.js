@@ -14,6 +14,7 @@ const pages = [
       'I build complete products, from the data model and the API to the interface and the deploy. The code is public, and two of them are live for you to try.',
     about: 'I work across the stack and I care about finishing: tests, documentation and code anyone can read.',
     jobTitle: 'Full-stack developer',
+    rag: 'RAG with citations',
     locale: 'en_US',
     alternateLocale: 'es_CL',
     image: `${SITE}/og.png`,
@@ -29,6 +30,7 @@ const pages = [
       'Construyo productos completos, desde el modelo de datos y la API hasta la interfaz y el despliegue. El código es público y dos están en línea para que los pruebes.',
     about: 'Trabajo en todo el stack y me importa terminar: pruebas, documentación y código que cualquiera pueda leer.',
     jobTitle: 'Desarrollador full stack',
+    rag: 'RAG con citas',
     locale: 'es_CL',
     alternateLocale: 'en_US',
     image: `${SITE}/og-es.png`,
@@ -63,6 +65,7 @@ for (const expected of pages) {
       await expect(page.locator('#work-title')).toHaveText(expected.heading);
       await expect(page.getByText(expected.statement, { exact: true })).toBeVisible();
       await expect(page.getByText(expected.about, { exact: true })).toBeVisible();
+      await expect(page.locator('#stack li').filter({ hasText: /^RAG / })).toHaveText(expected.rag);
       await expect(page.getByRole('contentinfo')).toContainText(`© ${new Date().getFullYear()}`);
       expect(problems).toEqual([]);
     });

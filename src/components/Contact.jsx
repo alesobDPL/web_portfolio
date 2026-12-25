@@ -176,6 +176,8 @@ const Contact = () => {
               // While sending it stays focusable; disabled only until the script can handle the form.
               disabled={!hydrated}
               aria-disabled={sending || undefined}
+              // Safari does not focus a clicked button; without this a blur error could move it before the click lands.
+              onMouseDown={(e) => { e.preventDefault(); e.currentTarget.focus({ focusVisible: false }); }}
               className="bg-wall px-6 py-3 font-medium text-ink transition-colors hover:bg-wall/85 aria-disabled:cursor-progress aria-disabled:opacity-70"
             >
               {sending ? t.contact.sending : t.contact.send}
