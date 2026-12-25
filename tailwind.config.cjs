@@ -13,6 +13,7 @@ module.exports = {
           DEFAULT: '#111214',
           raised: '#1a1b1e',
           line: '#34373c',
+          field: '#7b8087',
           muted: '#a3a8ae',
         },
       },
