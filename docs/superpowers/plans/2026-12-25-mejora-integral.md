@@ -81,10 +81,11 @@ Los textos de `hero.statement`, `meta.description` y el último párrafo de `abo
 
 ### T3: Menú móvil
 
-**Files:** Modify `src/components/Header.jsx`. Create `tests/menu.spec.js`.
+**Files:** Modify `src/components/Header.jsx`, `src/index.css`. Create `tests/menu.spec.js`.
 
 - [ ] Pruebas (proyecto `mobile`): el botón "Menu" abre un panel con las cuatro secciones, GitHub y LinkedIn; `aria-expanded` y `aria-controls` correctos; elegir una sección cierra el panel y la muestra; Escape cierra y devuelve el foco al botón; pasar a 1024 px lo cierra; cada control de cabecera y panel mide al menos 44×44 px; sin scroll horizontal a 320 y 375 px. En `desktop` no hay botón y la navegación no cambia.
 - [ ] Implementar según el esquema del spec. En móvil, los iconos sociales solo están en el panel. Los enlaces ocultos no reciben foco.
+- [ ] Con la página desplazada, recorrer la cabecera con Tab no mueve el scroll, y ningún elemento enfocado dentro de `main` queda tapado por la cabecera. Causa: `scroll-padding-top` en `html` afecta también a la cabecera fija; pasa a `scroll-margin-top` en las secciones y en los elementos enfocables de `main`.
 
 ### T4: Formulario
 
@@ -93,7 +94,7 @@ Los textos de `hero.statement`, `meta.description` y el último párrafo de `abo
 **Produces:** `validateContact({ name, email, message })` → objeto con códigos de error por campo (`'required' | 'invalid'`), vacío si es válido. Recorta espacios.
 
 - [ ] Pruebas: envío vacío muestra tres errores en el idioma del sitio, no envía nada y enfoca el nombre; correo inválido; valores de solo espacios; error al salir de un campo con contenido inválido, pero no al salir de uno vacío; los errores se traducen al cambiar de idioma y lo escrito se conserva; envío correcto manda un correo con los valores recortados y vacía el formulario; un 500 conserva lo escrito y enlaza LinkedIn; doble clic envía una sola vez; el campo trampa relleno no envía y muestra el error, no el éxito; todo el flujo con teclado.
-- [ ] El formulario lleva `noValidate`, `method="post"` y el botón deshabilitado hasta la hidratación. Prueba sin JavaScript: el botón está deshabilitado.
+- [ ] El formulario lleva `noValidate`, `method="post"` y el botón deshabilitado hasta la hidratación. Prueba sin JavaScript: el botón está deshabilitado. Lo escrito o autocompletado antes de la hidratación se conserva y se envía.
 - [ ] Guardar códigos de error, no textos. `aria-invalid` y `aria-describedby` por campo. El campo trampa se llama `hp_field`, está fuera de pantalla, con `tabIndex={-1}`, `autoComplete="off"` y `aria-hidden` en su contenedor.
 - [ ] Token `room.field: '#7b8087'` para el borde de los campos. Los errores se distinguen por texto y borde `wall`, sin color nuevo.
 
@@ -118,7 +119,7 @@ Los textos de `hero.statement`, `meta.description` y el último párrafo de `abo
 | --- | --- | --- | --- | --- |
 | 0 | T1 | Configuración, `tests/fixtures.js`, `tests/smoke.spec.js` | — | — |
 | 1 | T2 | i18n, contenido, build, `index.html`, Footer; partes de Header y Works | — | Lote 0 |
-| 2 | T3 · T4 · T5 | Header · Contact, Tailwind, validación · Works, Hero, Plate | — | Lote 1 |
+| 2 | T3 · T4 · T5 | Header, `src/index.css` · Contact, Tailwind, validación · Works, Hero, Plate | — | Lote 1 |
 | 3 | T6 | Imágenes, README, axe | `tests/seo.spec.js` | Lote 2 |
 
 ## Dependencias nuevas
