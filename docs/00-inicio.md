@@ -9,7 +9,7 @@ Portfolio bilingüe (EN/ES) de Alejandro Sobarzo: muestra sus proyectos reales y
 - **Lote en curso:** ninguno.
 - **Último avance:** el formulario en vivo vuelve a enviar: Gmail reconectado en EmailJS y mensaje de prueba recibido el 2026-12-25.
 - **Bloqueos:** ninguno.
-- **Siguiente paso:** Propietario: decidir si se diseña el envío propio con una función de Vercel (Propuesto) en lugar de EmailJS.
+- **Siguiente paso:** ninguno en curso. El formulario sigue con EmailJS (Aprobado el 2026-12-25).
 - **Última bitácora:** `privado/bitacora/2026-12-25-mejora-integral.md` (repo privado).
 
 | Encargo | Lote | Estado | Siguiente paso |
