@@ -36,17 +36,22 @@ Tu último mensaje es solo el JSON de entrega (el esquema lo envía Claude): com
 
 ## Comandos
 
-Stack: React 18 + Vite 4 + Tailwind 3 (JavaScript, sin TypeScript). No hay suite de pruebas: el build es la comprobación del conjunto.
+Stack: React 18 + Vite 8 + Tailwind 3 (JavaScript, sin TypeScript). Node >= 22.12. Pruebas con Playwright y axe.
 
 | Acción | Comando |
 | --- | --- |
-| Instalar | `npm install` |
+| Instalar | `npm ci` |
+| Instalar el navegador de las pruebas (una vez) | `npx playwright install chromium` |
 | Desarrollo | `npm run dev` (http://localhost:3000) |
-| Pruebas (todas) | `npm run build` |
-| Pruebas (un archivo) | no aplica |
+| Build | `npm run build` |
+| Pruebas (todas) | `npm test` |
+| Pruebas (un archivo) | `npx playwright test tests/menu.spec.js` |
 | Pruebas visuales (capturas) | manual, en el navegador a 375 px y a 1440 px |
 | Lint | `npm run lint` (0 avisos permitidos) |
 | Tipos | no aplica |
+| Vulnerabilidades | `npm audit` |
+
+Las pruebas construyen el sitio y lo sirven en el puerto 4173; con varios worktrees a la vez, define `PORT` con un valor distinto en cada uno. Nunca envían correos: EmailJS está interceptado. Toda prueba nueva debe mantenerlo así.
 
 Todo el texto visible va en `src/content.js`, en inglés y en español a la vez: nunca escribir texto en un componente sin su par en el otro idioma.
 
