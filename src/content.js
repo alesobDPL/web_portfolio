@@ -76,7 +76,7 @@ export const copy = {
     },
     work: {
       heading: 'Selected work',
-      intro: 'Four products I designed and built end to end. Each one has its source code public, and two of them run live.',
+      intro: 'Four products, with what I built in each one and what was hard about it. The source code is public, and two of them run live.',
       problem: 'The problem',
       built: 'What I built',
       hard: 'The hard part',
@@ -122,9 +122,9 @@ export const copy = {
           problem:
             'A custom product needs a design step, live pricing and a payment flow that can’t be faked from the browser.',
           built:
-            'Customers upload an image, place and resize it on the phone, choose colour, model and material with the price updating as they go, and check out with Stripe. Orders land in an admin dashboard behind authentication.',
+            'The shop and the case designer started from a public YouTube tutorial. On that base I built the admin dashboard, with sample orders that signed-in visitors can see but not change, permission checks on the server, and automated tests with CI.',
           hard:
-            'Turning the editor’s coordinates into the final printed design, and confirming payments through verified Stripe webhooks instead of trusting the client.',
+            'Recording each payment only once. Stripe can send the same event again, even twice at the same moment, so only the first one marks the order as paid and saves its addresses. The thank-you page waits for that confirmation instead of trusting the browser redirect.',
         },
       },
     },
@@ -190,7 +190,7 @@ export const copy = {
     },
     work: {
       heading: 'Proyectos',
-      intro: 'Cuatro productos que diseñé y construí de punta a punta. Todos tienen el código público y dos están en línea.',
+      intro: 'Cuatro productos, con lo que construí en cada uno y lo que fue difícil. El código fuente es público y dos están en línea.',
       problem: 'El problema',
       built: 'Qué construí',
       hard: 'Lo difícil',
@@ -236,9 +236,9 @@ export const copy = {
           problem:
             'Un producto personalizado necesita un paso de diseño, precios en vivo y un pago que no se pueda falsear desde el navegador.',
           built:
-            'El cliente sube una imagen, la ubica y ajusta sobre el teléfono, elige color, modelo y material mientras el precio se actualiza, y paga con Stripe. Los pedidos llegan a un panel de administración protegido.',
+            'La tienda y el diseñador de carcasas partieron de un tutorial público de YouTube. Sobre esa base construí el panel de administración, con pedidos de ejemplo que los visitantes con sesión pueden ver pero no modificar, los permisos comprobados en el servidor y las pruebas automatizadas con integración continua.',
           hard:
-            'Convertir las coordenadas del editor en el diseño final que se imprime, y confirmar los pagos con webhooks de Stripe verificados en lugar de confiar en el cliente.',
+            'Registrar cada pago una sola vez. Stripe puede enviar el mismo evento de nuevo, incluso dos veces a la vez, así que solo el primero marca el pedido como pagado y guarda sus direcciones. La página de gracias espera esa confirmación en lugar de confiar en la redirección del navegador.',
         },
       },
     },
