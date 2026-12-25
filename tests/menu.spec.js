@@ -201,7 +201,7 @@ test.describe('mobile menu', () => {
     await open(page, '/');
     await openMenu(page);
 
-    await page.getByRole('link', { name: 'Español', exact: true }).click();
+    await page.getByRole('link', { name: 'ES, Español', exact: true }).click();
 
     await expectOpen(page);
     await expect(page.getByRole('button', { name: 'Menú', exact: true })).toBeVisible();

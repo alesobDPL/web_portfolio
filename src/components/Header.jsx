@@ -78,7 +78,7 @@ const Header = () => {
                 lang={code}
                 hrefLang={code}
                 aria-current={lang === code ? 'true' : undefined}
-                aria-label={code === 'en' ? 'English' : 'Español'}
+                aria-label={code === 'en' ? 'EN, English' : 'ES, Español'}
                 onClick={(event) => switchLanguage(event, code)}
                 className={`px-1.5 py-2 uppercase transition-colors max-md:flex max-md:min-h-11 max-md:min-w-11 max-md:items-center max-md:justify-center ${
                   lang === code ? 'text-ink underline decoration-1 underline-offset-[6px]' : 'text-ink-2 hover:text-ink'

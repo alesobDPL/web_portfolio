@@ -215,7 +215,7 @@ test('errors are translated on a language switch and the text stays', async ({ p
   await en.button.click();
   await expectError(en.email, languages.en.errors.invalid);
 
-  await page.getByRole('link', { name: 'Español', exact: true }).click();
+  await page.getByRole('link', { name: 'ES, Español', exact: true }).click();
 
   const es = form(page, 'es');
   await expectError(es.email, languages.es.errors.invalid);

@@ -3,14 +3,14 @@ import { test, expect } from './fixtures.js';
 const languages = {
   en: {
     path: '/',
-    link: 'English',
+    link: 'EN, English',
     title: 'Alejandro Sobarzo · Full-stack developer',
     description: /^Full-stack developer in Chile\./,
     heading: 'Selected work',
   },
   es: {
     path: '/es/',
-    link: 'Español',
+    link: 'ES, Español',
     title: 'Alejandro Sobarzo · Desarrollador full stack',
     description: /^Desarrollador full stack en Chile\./,
     heading: 'Proyectos',
