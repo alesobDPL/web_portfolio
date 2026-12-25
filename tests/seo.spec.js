@@ -123,12 +123,7 @@ for (const expected of pages) {
       );
       expect(urls.filter((url) => !/^(#|\/|https:)/.test(url))).toEqual([]);
 
-      const local = new Set(
-        urls
-          .map((url) => url.replace(SITE, ''))
-          // og-es.png is generated in T6; drop this exclusion then.
-          .filter((url) => url.startsWith('/') && url !== '/og-es.png'),
-      );
+      const local = new Set(urls.map((url) => url.replace(SITE, '')).filter((url) => url.startsWith('/')));
       // Script, stylesheet, preloaded font and the three screenshots.
       expect([...local].filter((url) => url.startsWith('/assets/')).length).toBeGreaterThanOrEqual(6);
 
@@ -177,6 +172,23 @@ test('the sitemap lists both URLs with their alternates', async ({ request, prob
     const link = `<xhtml:link rel="alternate" hreflang="${hreflang}" href="${href}"/>`;
     expect(sitemap.split(link)).toHaveLength(3);
   }
+  expect(problems).toEqual([]);
+});
+
+test('each language has its own 1200x630 social image', async ({ request, problems }) => {
+  const images = [];
+  for (const { image } of pages) {
+    const url = image.replace(SITE, '');
+    const response = await request.get(url);
+    expect(response.status(), url).toBe(200);
+    expect(response.headers()['content-type'], url).toBe('image/png');
+    const png = await response.body();
+    expect(png.toString('latin1', 0, 8), url).toBe('\x89PNG\r\n\x1a\n');
+    expect([png.readUInt32BE(16), png.readUInt32BE(20)], url).toEqual([1200, 630]);
+    images.push(png);
+  }
+
+  expect(images[0].equals(images[1])).toBe(false);
   expect(problems).toEqual([]);
 });
 
