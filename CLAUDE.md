@@ -4,14 +4,20 @@ Claude Code es arquitecto y revisor; Codex implementa; el propietario aprueba. E
 
 ## Mapa
 
-- **Stack:** JavaScript · React 18 · Vite 4 · Tailwind 3 · `@emailjs/browser` (formulario). Sin backend ni base de datos. Sin pruebas automatizadas: la verificación es `npm run lint` + `npm run build` + revisión visual.
+- **Stack:** JavaScript · React 18 · Vite 8 · Tailwind 3 · `@emailjs/browser` (formulario). Sin backend ni base de datos. Dos páginas pre-renderizadas en el build: `/` (EN) y `/es/` (ES).
+- **Verificación:** `npm run lint` + `npm test` (Playwright y axe sobre el sitio construido) + `npm audit` + revisión visual. La CI ejecuta los tres comandos en cada PR y en cada push a `main`.
 - **Despliegue:** Vercel construye y publica cada push a `main` en https://www.alejandrosobarzo.cl (las ramas generan previews).
 - **Directorios:**
   - `src/content.js`: todo el texto EN/ES, proyectos (`works`), stack y enlaces. Cambiar contenido = editar aquí.
-  - `src/i18n.jsx`: `LangProvider` y `useLang`; inglés por defecto, elección guardada en `localStorage`.
+  - `src/i18n.jsx`: `LangProvider` y `useLang`. La URL decide el idioma; no se guarda preferencia.
+  - `src/head.js`: título, descripción, canonical, `hreflang`, Open Graph y JSON-LD por idioma (URLs con www).
+  - `src/entry-server.jsx` y `scripts/prerender.mjs`: generan el HTML de cada idioma. `scripts/og.mjs`: imágenes sociales (`npm run og`, si cambia el hero).
+  - `src/validateContact.js`: validación del formulario.
   - `src/components/`: Header (cambio de idioma), Hero, Works + Plate (casos de estudio), Stack, About, Contact (formulario EmailJS), Footer, Icons.
   - `src/assets/`: fuentes Schibsted Grotesk y capturas `.webp` de los proyectos.
-  - `public/`: favicon, `og.png`, `robots.txt`, `sitemap.xml`. `index.html`: metadatos SEO/Open Graph (URLs con www).
+  - `public/`: iconos, `og.png`, `og-es.png`, `robots.txt`, `sitemap.xml`.
+  - `tests/`: pruebas de Playwright. `.github/workflows/ci.yml`: CI.
+  - `vercel.json`: CSP y demás cabeceras; un servicio externo nuevo exige añadirlo ahí.
   - `PRODUCT.md` y `.impeccable/`: contexto de diseño de la skill impeccable.
   - `docs/` (solo Claude).
 - **Variables de entorno:** las de EmailJS (nombres en `.env.example`); valores reales solo en `.env` local y en Vercel.

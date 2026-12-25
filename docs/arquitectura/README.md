@@ -2,7 +2,7 @@
 
 [Volver al inicio](../00-inicio.md)
 
-Estado: **Aprobado** (2026-12-25, F2). Describe la rama `feat/mejora-integral`; producción sigue en F1 hasta el merge.
+Estado: **Aprobado** (2026-12-25, F2). En producción desde el 2026-12-25.
 
 ## Visión general
 
