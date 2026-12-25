@@ -112,6 +112,7 @@ Los textos de `hero.statement`, `meta.description` y el último párrafo de `abo
 - [ ] `npm run og` captura el hero a 1200×630 en ambos idiomas y escribe las dos imágenes.
 - [ ] `tests/a11y.spec.js`: axe sin violaciones WCAG 2.2 AA en `/` y `/es/`, en los dos tamaños, con el menú abierto y con errores en el formulario. `/og-es.png` responde 200.
 - [ ] README: rutas, pre-render, pruebas y CI.
+- [ ] Flecos de la integración del lote 2: campos de solo lectura mientras se envía, para no perder lo que se escriba entonces; margen de 4,5rem en los elementos enfocables de `main`; quitar de `tests/menu.spec.js` la excepción a 320 px y de `tests/contact.spec.js` el caso de `scroll-padding-top`, que ya no existe; corregir el comentario de `clickInPlace`; 120 s de espera del servidor de pruebas.
 
 ## Lotes
 
@@ -120,7 +121,7 @@ Los textos de `hero.statement`, `meta.description` y el último párrafo de `abo
 | 0 | T1 | Configuración, `tests/fixtures.js`, `tests/smoke.spec.js` | — | — |
 | 1 | T2 | i18n, contenido, build, `index.html`, Footer; partes de Header y Works | — | Lote 0 |
 | 2 | T3 · T4 · T5 | Header, `src/index.css` · Contact, Tailwind, validación · Works, Hero, Plate | — | Lote 1 |
-| 3 | T6 | Imágenes, README, axe | `tests/seo.spec.js` | Lote 2 |
+| 3 | T6 | Imágenes, README, axe; flecos en Contact, `src/index.css` y Playwright | `tests/{seo,menu,contact,languages}.spec.js` | Lote 2 |
 
 ## Dependencias nuevas
 
