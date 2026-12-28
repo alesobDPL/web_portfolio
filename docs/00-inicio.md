@@ -2,15 +2,15 @@
 
 Portfolio bilingüe (EN/ES) de Alejandro Sobarzo: muestra sus proyectos reales y recibe contactos por formulario.
 
-## Estado actual · actualizado 2026-12-25
+## Estado actual · actualizado 2026-12-28
 
-- **Fase:** F2 en producción desde el 2026-12-25: https://www.alejandrosobarzo.cl
-- **Funcionalidad activa:** ninguna; F2, mejora integral, terminada ([spec](superpowers/specs/2026-12-24-mejora-integral-design.md) · [plan](superpowers/plans/2026-12-25-mejora-integral.md)).
+- **Fase:** F1 a F3 en `main`; Vercel publica cada merge en https://www.alejandrosobarzo.cl
+- **Funcionalidad activa:** ninguna; F3, Ticketera en el portfolio, terminada ([spec](superpowers/specs/2026-12-28-ticketera-design.md) · [plan](superpowers/plans/2026-12-28-ticketera.md)).
 - **Lote en curso:** ninguno.
-- **Último avance:** el formulario en vivo vuelve a enviar: Gmail reconectado en EmailJS y mensaje de prueba recibido el 2026-12-25.
+- **Último avance:** la Ticketera es el proyecto 01; publicación **Aprobada** el 2026-12-28.
 - **Bloqueos:** ninguno.
-- **Siguiente paso:** ninguno en curso. El formulario sigue con EmailJS (Aprobado el 2026-12-25).
-- **Última bitácora:** `privado/bitacora/2026-12-25-mejora-integral.md` (repo privado).
+- **Siguiente paso:** ninguno en curso.
+- **Última bitácora:** `privado/bitacora/2026-12-28-1330-ticketera.md` (repo privado).
 
 | Encargo | Lote | Estado | Siguiente paso |
 | --- | --- | --- | --- |
