@@ -52,11 +52,19 @@
 - [ ] **Paso 7: textos del repositorio.** `PRODUCT.md`: una línea para la Ticketera al inicio de la lista de proyectos, en inglés. `README.md` § Content: la captura de la Ticketera sale de `apps/web/e2e/visual` de su repositorio.
 - [ ] **Paso 8:** `npm run lint`, `npm test` y `npm audit` terminan sin errores.
 
+### T2: frase exacta sobre las pruebas de carga
+
+**Files:** Modify `src/content.js`.
+
+- [ ] La última frase de `hard` de la Ticketera queda como en el spec, en `copy.en` y `copy.es`. Nada más cambia.
+- [ ] `npm run lint` y `npm test` terminan sin errores.
+
 ## Lotes
 
 | Lote | Tareas | Archivos que tocan | Pruebas existentes que cambia | Depende de |
 | --- | --- | --- | --- | --- |
 | 1 | T1 | `src/content.js`, `src/components/Works.jsx`, `src/assets/works/ticketera.webp`, `public/og.png`, `public/og-es.png`, `README.md`, `PRODUCT.md` | `tests/{works,smoke,seo}.spec.js` | — |
+| 2 | T2 | `src/content.js` | — | Lote 1 |
 
 ## Dependencias nuevas
 

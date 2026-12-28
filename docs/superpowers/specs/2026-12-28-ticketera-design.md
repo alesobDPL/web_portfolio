@@ -2,7 +2,7 @@
 
 [Volver al inicio](../../00-inicio.md) · [Diseños](README.md)
 
-**Estado:** Aprobado (2026-12-28).
+**Estado:** Aprobado (2026-12-28). El mismo día el propietario aprobó corregir la última frase de `hard`: las pruebas de carga reservan asientos, no los pagan.
 
 ## Intención
 
@@ -53,7 +53,7 @@ La marca «Live demo» / «Demo en vivo» del hero no cambia y ahora sale tambi�
 - **alt:** Ticketera during a purchase: the payment being processed and, next to it, a console with the four steps of the purchase, the state of each service and a live log of the retries.
 - **problem:** When ticket sales open, many people want the same seat at the same time, and the payment provider can be slow or fail. The shop can’t sell a seat twice, or keep the money for a ticket it never issued.
 - **built:** A shop with a seat map and simulated payments. Five services, each with its own PostgreSQL database, coordinate over HTTP and RabbitMQ. A live console shows every step of the purchase and has buttons to make payments fail, slow them down or expire the reservation.
-- **hard:** Undoing a purchase halfway through. If the payment is rejected, the seats go back on sale; if it is approved after the reservation has expired, it is refunded. In nine load tests, with up to 500 simulated buyers, no seat was sold twice.
+- **hard:** Undoing a purchase halfway through. If the payment is rejected, the seats go back on sale; if it is approved after the reservation has expired, it is refunded. In nine load tests, with up to 500 simulated buyers, no seat was ever held by two people.
 
 ### Ticketera, español
 
@@ -61,7 +61,7 @@ La marca «Live demo» / «Demo en vivo» del hero no cambia y ahora sale tambi�
 - **alt:** Ticketera durante una compra: el pago en proceso y, al lado, una consola con los cuatro pasos de la compra, el estado de cada servicio y un registro en vivo de los reintentos.
 - **problem:** Cuando se abre una venta, muchas personas quieren el mismo asiento a la vez y la pasarela de pago puede tardar o fallar. La tienda no puede vender un asiento dos veces ni quedarse con el dinero de una entrada que no emitió.
 - **built:** Una tienda con plano de asientos y pagos simulados. Cinco servicios, cada uno con su propia base PostgreSQL, se coordinan por HTTP y RabbitMQ. Una consola en vivo muestra cada paso de la compra y tiene botones para hacer fallar los pagos, volverlos lentos o vencer la reserva.
-- **hard:** Deshacer una compra a medio camino. Si el pago se rechaza, los asientos vuelven a la venta; si se aprueba cuando la reserva ya venció, se reembolsa. En nueve pruebas de carga, con hasta 500 compradores simulados, ningún asiento se vendió dos veces.
+- **hard:** Deshacer una compra a medio camino. Si el pago se rechaza, los asientos vuelven a la venta; si se aprueba cuando la reserva ya venció, se reembolsa. En nueve pruebas de carga, con hasta 500 compradores simulados, ningún asiento quedó reservado por dos personas.
 
 ### Textos que cuentan proyectos
 
