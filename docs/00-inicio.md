@@ -6,15 +6,15 @@ Portfolio bilingüe (EN/ES) de Alejandro Sobarzo: muestra sus proyectos reales y
 
 - **Fase:** F2 en producción desde el 2026-12-25: https://www.alejandrosobarzo.cl
 - **Funcionalidad activa:** F3, Ticketera en el portfolio ([spec](superpowers/specs/2026-12-28-ticketera-design.md) · [plan](superpowers/plans/2026-12-28-ticketera.md)), **Aprobados** el 2026-12-28 · rama `feat/ticketera`.
-- **Lote en curso:** 1 de 1.
-- **Último avance:** el formulario en vivo vuelve a enviar: Gmail reconectado en EmailJS y mensaje de prueba recibido el 2026-12-25.
+- **Lote en curso:** ninguno; el lote 1, único, está integrado con pruebas en verde.
+- **Último avance:** (2026-12-28) E1 integrado en `feat/ticketera`; revisión final sin bloqueantes. Sin publicar.
 - **Bloqueos:** ninguno.
-- **Siguiente paso:** lanzar el lote 1.
-- **Última bitácora:** `privado/bitacora/2026-12-25-mejora-integral.md` (repo privado).
+- **Siguiente paso:** el propietario decide la frase de las pruebas de carga (**Propuesto:** «ningún asiento quedó reservado por dos personas») y la publicación.
+- **Última bitácora:** `privado/bitacora/2026-12-28-1330-ticketera.md` (repo privado).
 
 | Encargo | Lote | Estado | Siguiente paso |
 | --- | --- | --- | --- |
-| E1 · ticketera | 1 | listo | lanzar |
+| E1 · ticketera | 1 | integrado | — |
 
 <!-- Fases: descubrimiento | diseño | plan | implementación | revisión | despliegue.
      Este bloque es el índice; el detalle de cada encargo vive en su Seguimiento (docs/privado/encargos/).
