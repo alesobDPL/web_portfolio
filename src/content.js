@@ -1,3 +1,4 @@
+import ticketera from './assets/works/ticketera.webp';
 import flowdesk from './assets/works/flowdesk.webp';
 import docsense from './assets/works/docsense.webp';
 import phonecasemaker from './assets/works/phonecasemaker.webp';
@@ -9,6 +10,17 @@ export const links = {
 
 // Facts shared by both languages.
 export const works = [
+  {
+    id: 'ticketera',
+    title: 'Ticketera',
+    year: '2026',
+    medium: 'TypeScript · NestJS · Next.js · RabbitMQ',
+    plate: { kind: 'image', src: ticketera, width: 1440, height: 900 },
+    demo: 'https://ticketera.alejandrosobarzo.cl',
+    // The demo only exists in this language and has no language routes.
+    demoLang: 'es',
+    source: 'https://github.com/alesobDPL/ticketera-microservicios',
+  },
   {
     id: 'rastro',
     title: 'Rastro',
@@ -48,8 +60,8 @@ export const works = [
 export const stack = [
   { key: 'languages', items: ['TypeScript', 'JavaScript', 'Python', 'SQL'] },
   { key: 'frontend', items: ['React', 'Next.js', 'Tailwind CSS'] },
-  { key: 'backend', items: ['Node.js', 'Fastify', 'FastAPI', 'REST APIs', 'Stripe'] },
-  { key: 'data', items: ['PostgreSQL', 'MySQL', 'Prisma', 'ChromaDB'] },
+  { key: 'backend', items: ['Node.js', 'Fastify', 'NestJS', 'FastAPI', 'RabbitMQ', 'REST APIs', 'Stripe'] },
+  { key: 'data', items: ['PostgreSQL', 'MySQL', 'Redis', 'Prisma', 'ChromaDB'] },
   // "rag" is a key of copy.*.stack.terms: the only name here that is translated.
   { key: 'ai', items: ['OpenAI API', 'rag', 'Embeddings'] },
   { key: 'delivery', items: ['Docker', 'GitHub Actions', 'Playwright', 'Vercel'] },
@@ -60,7 +72,7 @@ export const copy = {
     meta: {
       title: 'Alejandro Sobarzo · Full-stack developer',
       description:
-        'Full-stack developer in Chile. Four complete products with public source code, two of them live: Rastro, FlowDesk, DocSense and PhoneCaseMaker.',
+        'Full-stack developer in Chile. Five complete products with public source code, three of them live: Ticketera, Rastro, FlowDesk, DocSense and PhoneCaseMaker.',
       jobTitle: 'Full-stack developer',
     },
     nav: { work: 'Work', stack: 'Stack', about: 'About', contact: 'Contact', skip: 'Skip to content', label: 'Main', menu: 'Menu' },
@@ -68,7 +80,7 @@ export const copy = {
     hero: {
       role: 'Full-stack developer · Chile',
       statement:
-        'I build complete products, from the data model and the API to the interface and the deploy. The code is public, and two of them are live for you to try.',
+        'I build complete products, from the data model and the API to the interface and the deploy. The code is public, and three of them are live for you to try.',
       seeWork: 'See the work',
       contact: 'Write to me',
       checklist: 'On view',
@@ -76,7 +88,7 @@ export const copy = {
     },
     work: {
       heading: 'Selected work',
-      intro: 'Four products, with what I built in each one and what was hard about it. The source code is public, and two of them run live.',
+      intro: 'Five products, with what I built in each one and what was hard about it. The source code is public, and three of them run live.',
       problem: 'The problem',
       built: 'What I built',
       hard: 'The hard part',
@@ -87,6 +99,17 @@ export const copy = {
       source: 'Read the source',
       synthetic: 'Illustrative output · synthetic data',
       items: {
+        ticketera: {
+          summary: 'A ticket shop built with microservices that shows what happens behind every purchase.',
+          alt: 'Ticketera during a purchase: the payment being processed and, next to it, a console with the four steps of the purchase, the state of each service and a live log of the retries.',
+          demo: 'Open live demo (in Spanish)',
+          problem:
+            'When ticket sales open, many people want the same seat at the same time, and the payment provider can be slow or fail. The shop can’t sell a seat twice, or keep the money for a ticket it never issued.',
+          built:
+            'A shop with a seat map and simulated payments. Five services, each with its own PostgreSQL database, coordinate over HTTP and RabbitMQ. A live console shows every step of the purchase and has buttons to make payments fail, slow them down or expire the reservation.',
+          hard:
+            'Undoing a purchase halfway through. If the payment is rejected, the seats go back on sale; if it is approved after the reservation has expired, it is refunded. In nine load tests, with up to 500 simulated buyers, no seat was sold twice.',
+        },
         rastro: {
           summary: 'A local compliance copilot for Chile’s new personal data law, Ley 21.719.',
           problem:
@@ -174,7 +197,7 @@ export const copy = {
     meta: {
       title: 'Alejandro Sobarzo · Desarrollador full stack',
       description:
-        'Desarrollador full stack en Chile. Cuatro productos completos con código público, dos de ellos en línea: Rastro, FlowDesk, DocSense y PhoneCaseMaker.',
+        'Desarrollador full stack en Chile. Cinco productos completos con código público, tres de ellos en línea: Ticketera, Rastro, FlowDesk, DocSense y PhoneCaseMaker.',
       jobTitle: 'Desarrollador full stack',
     },
     nav: { work: 'Proyectos', stack: 'Stack', about: 'Sobre mí', contact: 'Contacto', skip: 'Ir al contenido', label: 'Principal', menu: 'Menú' },
@@ -182,7 +205,7 @@ export const copy = {
     hero: {
       role: 'Desarrollador full stack · Chile',
       statement:
-        'Construyo productos completos, desde el modelo de datos y la API hasta la interfaz y el despliegue. El código es público y dos están en línea para que los pruebes.',
+        'Construyo productos completos, desde el modelo de datos y la API hasta la interfaz y el despliegue. El código es público y tres están en línea para que los pruebes.',
       seeWork: 'Ver proyectos',
       contact: 'Escríbeme',
       checklist: 'En exhibición',
@@ -190,7 +213,7 @@ export const copy = {
     },
     work: {
       heading: 'Proyectos',
-      intro: 'Cuatro productos, con lo que construí en cada uno y lo que fue difícil. El código fuente es público y dos están en línea.',
+      intro: 'Cinco productos, con lo que construí en cada uno y lo que fue difícil. El código fuente es público y tres están en línea.',
       problem: 'El problema',
       built: 'Qué construí',
       hard: 'Lo difícil',
@@ -201,6 +224,16 @@ export const copy = {
       source: 'Ver el código',
       synthetic: 'Salida ilustrativa · datos sintéticos',
       items: {
+        ticketera: {
+          summary: 'Una tienda de entradas hecha con microservicios que muestra lo que pasa detrás de cada compra.',
+          alt: 'Ticketera durante una compra: el pago en proceso y, al lado, una consola con los cuatro pasos de la compra, el estado de cada servicio y un registro en vivo de los reintentos.',
+          problem:
+            'Cuando se abre una venta, muchas personas quieren el mismo asiento a la vez y la pasarela de pago puede tardar o fallar. La tienda no puede vender un asiento dos veces ni quedarse con el dinero de una entrada que no emitió.',
+          built:
+            'Una tienda con plano de asientos y pagos simulados. Cinco servicios, cada uno con su propia base PostgreSQL, se coordinan por HTTP y RabbitMQ. Una consola en vivo muestra cada paso de la compra y tiene botones para hacer fallar los pagos, volverlos lentos o vencer la reserva.',
+          hard:
+            'Deshacer una compra a medio camino. Si el pago se rechaza, los asientos vuelven a la venta; si se aprueba cuando la reserva ya venció, se reembolsa. En nueve pruebas de carga, con hasta 500 compradores simulados, ningún asiento se vendió dos veces.',
+        },
         rastro: {
           summary: 'Un copiloto local de cumplimiento para la nueva ley de datos personales de Chile, la Ley 21.719.',
           problem:

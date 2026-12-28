@@ -45,4 +45,4 @@ VITE_TO_EMAIL=
 
 ## Content
 
-All copy, in both languages, lives in `src/content.js`. Project screenshots in `src/assets/works/` are cropped from each project's own repository (`docs/assets` and `docs/img`).
+All copy, in both languages, lives in `src/content.js`. Project screenshots in `src/assets/works/` are cropped from each project's own repository (`docs/assets` and `docs/img`). The Ticketera one comes from `apps/web/e2e/visual` in its repository, converted to WebP without cropping.
