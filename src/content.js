@@ -108,7 +108,7 @@ export const copy = {
           built:
             'A shop with a seat map and simulated payments. Five services, each with its own PostgreSQL database, coordinate over HTTP and RabbitMQ. A live console shows every step of the purchase and has buttons to make payments fail, slow them down or expire the reservation.',
           hard:
-            'Undoing a purchase halfway through. If the payment is rejected, the seats go back on sale; if it is approved after the reservation has expired, it is refunded. In nine load tests, with up to 500 simulated buyers, no seat was sold twice.',
+            'Undoing a purchase halfway through. If the payment is rejected, the seats go back on sale; if it is approved after the reservation has expired, it is refunded. In nine load tests, with up to 500 simulated buyers, no seat was ever held by two people.',
         },
         rastro: {
           summary: 'A local compliance copilot for Chile’s new personal data law, Ley 21.719.',
@@ -232,7 +232,7 @@ export const copy = {
           built:
             'Una tienda con plano de asientos y pagos simulados. Cinco servicios, cada uno con su propia base PostgreSQL, se coordinan por HTTP y RabbitMQ. Una consola en vivo muestra cada paso de la compra y tiene botones para hacer fallar los pagos, volverlos lentos o vencer la reserva.',
           hard:
-            'Deshacer una compra a medio camino. Si el pago se rechaza, los asientos vuelven a la venta; si se aprueba cuando la reserva ya venció, se reembolsa. En nueve pruebas de carga, con hasta 500 compradores simulados, ningún asiento se vendió dos veces.',
+            'Deshacer una compra a medio camino. Si el pago se rechaza, los asientos vuelven a la venta; si se aprueba cuando la reserva ya venció, se reembolsa. En nueve pruebas de carga, con hasta 500 compradores simulados, ningún asiento quedó reservado por dos personas.',
         },
         rastro: {
           summary: 'Un copiloto local de cumplimiento para la nueva ley de datos personales de Chile, la Ley 21.719.',
