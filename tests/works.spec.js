@@ -1,8 +1,8 @@
 import { test, expect } from './fixtures.js';
 
 const languages = [
-  { lang: 'en', path: '/', demoLink: 'Open live demo', marker: 'Live demo' },
-  { lang: 'es', path: '/es/', demoLink: 'Abrir la demo', marker: 'Demo en vivo' },
+  { lang: 'en', path: '/', demoLink: 'Open live demo', spanishDemoLink: 'Open live demo (in Spanish)', marker: 'Live demo' },
+  { lang: 'es', path: '/es/', demoLink: 'Abrir la demo', spanishDemoLink: 'Abrir la demo', marker: 'Demo en vivo' },
 ];
 
 const findings = [
@@ -33,15 +33,18 @@ const overflow = (locator) =>
   locator.evaluate((el) => ({ x: el.scrollWidth - el.clientWidth, y: el.scrollHeight - el.clientHeight }));
 const nothing = { x: 0, y: 0 };
 
-for (const { lang, path, demoLink, marker } of languages) {
+for (const { lang, path, demoLink, spanishDemoLink, marker } of languages) {
   test(`${path} opens the live demos in its own language`, async ({ page, problems }) => {
     await open(page, path);
 
-    const demos = page.locator('#work').getByRole('link', { name: demoLink, exact: true });
+    // The link may say which language the demo is in, so the name only has to start like a demo link.
+    const demos = page.locator('#work').getByRole('link', { name: new RegExp(`^${demoLink}`) });
 
-    await expect(demos).toHaveCount(2);
-    await expect(demos.nth(0)).toHaveAttribute('href', `https://flowdesk.alejandrosobarzo.cl/${lang}`);
-    await expect(demos.nth(1)).toHaveAttribute('href', `https://phonecase.alejandrosobarzo.cl/${lang}`);
+    await expect(demos).toHaveText([spanishDemoLink, demoLink, demoLink]);
+    // Ticketera only exists in Spanish and has no language routes.
+    await expect(demos.nth(0)).toHaveAttribute('href', 'https://ticketera.alejandrosobarzo.cl');
+    await expect(demos.nth(1)).toHaveAttribute('href', `https://flowdesk.alejandrosobarzo.cl/${lang}`);
+    await expect(demos.nth(2)).toHaveAttribute('href', `https://phonecase.alejandrosobarzo.cl/${lang}`);
     expect(problems).toEqual([]);
   });
 
@@ -50,9 +53,10 @@ for (const { lang, path, demoLink, marker } of languages) {
 
     const rows = page.locator('#top ol a');
 
-    await expect(rows.filter({ hasText: marker })).toHaveText([/FlowDesk/, /PhoneCaseMaker/]);
-    await expect(rows.nth(1)).toHaveAccessibleName(new RegExp(`FlowDesk ${marker} TypeScript`));
-    await expect(rows.nth(3)).toHaveAccessibleName(new RegExp(`PhoneCaseMaker ${marker} Next`));
+    await expect(rows.filter({ hasText: marker })).toHaveText([/Ticketera/, /FlowDesk/, /PhoneCaseMaker/]);
+    await expect(rows.nth(0)).toHaveAccessibleName(new RegExp(`Ticketera ${marker} TypeScript`));
+    await expect(rows.nth(2)).toHaveAccessibleName(new RegExp(`FlowDesk ${marker} TypeScript`));
+    await expect(rows.nth(4)).toHaveAccessibleName(new RegExp(`PhoneCaseMaker ${marker} Next`));
     expect(problems).toEqual([]);
   });
 

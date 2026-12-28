@@ -12,6 +12,7 @@ Recruiters, hiring managers and engineering leads who arrive from a job applicat
 
 That he builds complete products, not tutorials. The proof is the projects themselves, each with a live demo or source:
 
+- Ticketera: ticket shop built with microservices (NestJS, RabbitMQ, PostgreSQL per service) and simulated payments; a live console shows each step of a purchase and can force payment failures.
 - Rastro: local compliance copilot for Chile's Ley 21.719. Python CLI that inventories and classifies personal data in PostgreSQL/MySQL, optional AI review layer, masked reports, code scanning.
 - FlowDesk: software access request workflow (request, approve, grant) with Next.js, Fastify and PostgreSQL; isolated demo spaces per visitor.
 - DocSense: chat over PDFs with cited answers; each citation opens the exact page with the passage highlighted.

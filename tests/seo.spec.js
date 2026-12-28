@@ -8,10 +8,10 @@ const pages = [
     lang: 'en',
     title: 'Alejandro Sobarzo · Full-stack developer',
     description:
-      'Full-stack developer in Chile. Four complete products with public source code, two of them live: Rastro, FlowDesk, DocSense and PhoneCaseMaker.',
+      'Full-stack developer in Chile. Five complete products with public source code, three of them live: Ticketera, Rastro, FlowDesk, DocSense and PhoneCaseMaker.',
     heading: 'Selected work',
     statement:
-      'I build complete products, from the data model and the API to the interface and the deploy. The code is public, and two of them are live for you to try.',
+      'I build complete products, from the data model and the API to the interface and the deploy. The code is public, and three of them are live for you to try.',
     about: 'I work across the stack and I care about finishing: tests, documentation and code anyone can read.',
     jobTitle: 'Full-stack developer',
     rag: 'RAG with citations',
@@ -24,10 +24,10 @@ const pages = [
     lang: 'es',
     title: 'Alejandro Sobarzo · Desarrollador full stack',
     description:
-      'Desarrollador full stack en Chile. Cuatro productos completos con código público, dos de ellos en línea: Rastro, FlowDesk, DocSense y PhoneCaseMaker.',
+      'Desarrollador full stack en Chile. Cinco productos completos con código público, tres de ellos en línea: Ticketera, Rastro, FlowDesk, DocSense y PhoneCaseMaker.',
     heading: 'Proyectos',
     statement:
-      'Construyo productos completos, desde el modelo de datos y la API hasta la interfaz y el despliegue. El código es público y dos están en línea para que los pruebes.',
+      'Construyo productos completos, desde el modelo de datos y la API hasta la interfaz y el despliegue. El código es público y tres están en línea para que los pruebes.',
     about: 'Trabajo en todo el stack y me importa terminar: pruebas, documentación y código que cualquiera pueda leer.',
     jobTitle: 'Desarrollador full stack',
     rag: 'RAG con citas',
@@ -57,6 +57,7 @@ for (const expected of pages) {
       expect(await response.text()).not.toMatch(/%lang%|<!--head-->|<!--app-->/);
       await expect(page.locator('html')).toHaveAttribute('lang', expected.lang);
       await expect(page.getByRole('heading', { level: 3 })).toHaveText([
+        'Ticketera',
         'Rastro',
         'FlowDesk',
         'DocSense',
@@ -127,8 +128,8 @@ for (const expected of pages) {
       expect(urls.filter((url) => !/^(#|\/|https:)/.test(url))).toEqual([]);
 
       const local = new Set(urls.map((url) => url.replace(SITE, '')).filter((url) => url.startsWith('/')));
-      // Script, stylesheet, preloaded font and the three screenshots.
-      expect([...local].filter((url) => url.startsWith('/assets/')).length).toBeGreaterThanOrEqual(6);
+      // Script, stylesheet, preloaded font and the four screenshots.
+      expect([...local].filter((url) => url.startsWith('/assets/')).length).toBeGreaterThanOrEqual(7);
 
       for (const url of local) {
         const response = await request.get(url);
